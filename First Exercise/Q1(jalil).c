@@ -10,7 +10,7 @@
 
 int rod[3][MAXD];
 int top[3];
-int N, disp = 0, pr = 1;
+int N, disp = 0, pr = 1; //test
 long cnt;
 clock_t t0;
 
