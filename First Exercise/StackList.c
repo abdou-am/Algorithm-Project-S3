@@ -37,15 +37,15 @@ int TopStack(Stack s){
 
 
 void push(Stack *s,int x){
-    Stack new;
-    new=malloc(sizeof(Cell)) ;
-    if(new==NULL){
+    Stack s2;
+    s2=malloc(sizeof(Cell)) ;
+    if(s2==NULL){
         printf("error");
         return ;
     }
-    new->data=x ;
-    new->next=*s ;
-    *s=new ;
+    s2->data=x ;
+    s2->next=*s ;
+    *s=s2 ;
 }
 
 
