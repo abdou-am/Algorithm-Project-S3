@@ -21,7 +21,10 @@ int TopStack(Stack s)
 {
     if(!IsEmptyStack(s)){
     return (s->data);}
-    else{return -1;} 
+    else{
+        printf("error");
+        return -1 ;
+    } 
 }
 void push(Stack *s,int x)
 {
