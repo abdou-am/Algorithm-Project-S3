@@ -51,10 +51,14 @@ void push(Stack *s,int x){
 
 int pop(Stack *s){
     if(!IsEmptyStack(*s)){
-    int x=(*s)->data ;
-    Stack temp=*s ;
-    *s=(*s)->next ;
-    free(temp);
-    return x ;
-    }else{return -1;}
+        int x=(*s)->data ;
+        Stack temp=*s ;
+        *s=(*s)->next ;
+        free(temp);
+        return x ;
+    }
+    else{
+        printf("Error, the stack is empty you can not POP");
+        return -1;
+    }
 }
