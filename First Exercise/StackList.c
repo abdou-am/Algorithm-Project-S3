@@ -27,12 +27,20 @@ bool IsEmptyStack(Stack p){
 
 int TopStack(Stack s){
     if(!IsEmptyStack(s)){
+<<<<<<< HEAD
         return (s->data);
     }
     else{
         printf("Error, the stack is empty you can not TOP");
         return -1;
     }
+=======
+    return (s->data);}
+    else{
+        printf("error");
+        return -1 ;
+    } 
+>>>>>>> d716d1645d0fee0cccb31d81e48d4eaa3455e149
 }
 
 
