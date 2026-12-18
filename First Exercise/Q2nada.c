@@ -57,24 +57,6 @@ int top(Stack *s){
     return s->top->data;
 }
 
-// print the values of stack
-void printStack(Stack *s){
-    Node* curr = s->top;
-    printf("TOP ->");
-    while(curr != NULL) {
-        printf("%d -> ", curr->data);
-        curr = curr->next;
-    }
-    printf("NULL \n");
-}
-
-//filling the stack A
-void fillStack(int n,Stack *A){
-    for(int i=1 ; i<=n ; i++){
-        push(A,i);
-    }
-}
-
 //hanoi iterative
 void hanoi_iterative(int n, Stack *A, Stack *B, Stack *C){
     
