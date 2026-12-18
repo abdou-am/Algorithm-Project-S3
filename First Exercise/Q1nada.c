@@ -6,9 +6,9 @@ void hanoi_recursive(int n, char A, char B, char C) {
         printf("move disk 1 from %c to %c\n", A, C);
         exit(0); // or return; idk which one
     }
-    hanoi(n - 1, A, C, B);
+    hanoi_recursive(n - 1, A, C, B);
     printf("move disk %d from %c to %c\n", n, A, C);
-    hanoi(n - 1, B, A, C);
+    hanoi_recursive(n - 1, B, A, C);
 }
 
 int main() {
