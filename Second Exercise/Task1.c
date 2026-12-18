@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <stdbool.h>
 //function to fill the pacman maze (both for recursive and iterative solutions)
-void full_pacman(int n, int m, char **path) {//i putted ** vs redha *** idk why but it works
+void full_pacman(int n, int m, char ***path) {//i putted ** vs redha *** idk why but it works
     *path = malloc(n * sizeof(char *));
     for (int i = 0; i < n; i++) {
         (*path)[i] = malloc(m * sizeof(char));
