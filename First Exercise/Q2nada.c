@@ -6,13 +6,11 @@
 // tryin to fix abdou's solution i did NOT USE the while kheft mnou
 // update i just fixed canMove and moveTheSmallest +deleted count + i added my own solution (display without doing the moves) i couldn't try the code without pushing it
 
-// DO NOT TRY TO RUN IT !!!!!!!!!!
-
 // this function checks if there is a possibility to move a disk whcih is not the smallest one . cause we need to move them first to where they can be moved , then when we can't move anyone , we do move the smallest one 
 
 bool canMove(char *x,Stack SA, Stack SB, Stack SC) {
     if (!IsEmptyStack(SA)){
-        if (TopStack(SA) != 1){
+        if ((TopStack(SA) != 1)){
             if (IsEmptyStack(SB) || TopStack(SA) < TopStack(SB)){
                 return true;
             }
@@ -42,8 +40,8 @@ bool canMove(char *x,Stack SA, Stack SB, Stack SC) {
         if (IsEmptyStack(SB) || TopStack(SC) < TopStack(SB)){
             return true;
         }    
+        *x = 'C';
     }
-
     return false;
 }
 
@@ -52,38 +50,32 @@ bool canMove(char *x,Stack SA, Stack SB, Stack SC) {
 void moveTheSmallestDisk(int num,char *x , Stack *SA , Stack *SB , Stack *SC){
     if (num % 2 == 0){
         if (*x=='A'){
-            pop(&(*SA));
-            push(&(*SB) , 1);
+            push(&(*SB) , pop(&(*SA)));
             printf("move disk 1 from A to B \n");
         } 
         else{
             if (*x=='B'){
-                pop(&(*SB));
-                push(&(*SC) , 1);
+                push(&(*SC) , pop(&(*SB)));
                 printf("move disk 1 from B to C \n");
             }
             else{
-                pop(&(*SC));
-                push(&(*SA) , 1);
+                push(&(*SA) , pop(&(*SC)));
                 printf("move disk 1 from C to A\n");
             }
         }
         return; 
     }
     if (*x=='A'){
-        pop(&(*SA));
-        push(&(*SC) , 1);
+        push(&(*SC) , pop(&(*SA)));
         printf("move disk 1 from A to C \n");
     }
     else{
         if (*x=='B'){
-            pop(&(*SB));
-            push(&(*SA) , 1);
+            push(&(*SA) , pop(&(*SB)));
             printf("move disk 1 from B to A\n");
         }
         else{
-            pop(&(*SC));
-            push(&(*SB) , 1);
+            push(&(*SB) , pop(&(*SC)));
             printf("move disk 1 from C to B\n");
         }
     }
@@ -167,7 +159,7 @@ void moveNotSmallestDisk(Stack *SA , Stack *SB , Stack *SC){
 }
 
 // my own solution (displaying the moves without doin them)
-
+// there are lil prblm in displayin disk 4 
 void hanoi_display(int n){
     int k,i,count,counter=1;
     char x,y,z,t;
@@ -204,8 +196,6 @@ void hanoi_display(int n){
     }
 }
 
-// my solution (displaying the moves with doin them)
-
 int main(){
     int N;
     char x;
@@ -226,9 +216,9 @@ int main(){
         push(&S1, (N-i+1)); 
     }
     int mov =0;
-    while(mov <= pow(2,N)){
+    while(mov < pow(2,N)-1){
         if (canMove(&x,S1,S2,S3)){
-            moveNotSmallestDisk(&S1,&S2,&S3);
+            moveNotSmallestDisk(&x,&S1,&S2,&S3);
         }
         else{
             moveTheSmallestDisk(N,&x,&S1,&S2,&S3);
