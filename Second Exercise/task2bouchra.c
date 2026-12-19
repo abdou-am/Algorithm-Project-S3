@@ -6,103 +6,106 @@
 
 
 //can move functions
-bool up(int i, int j, char **maze, int n, int m){
+bool up(int i, int j, char (*maze)[4], int n, int m){
   i=i-1; 
-  if (i<0 || i>n || j<0 || j>m || maze[i][j]=='1' || maze[i][j]=='x'){
+  if (i<0 || i>=n || j<0 || j>=m || maze[i][j]=='1' || maze[i][j]=='x'){
     return false;
   }else 
     return true;
 }
 
-bool down(int i, int j, char **maze, int n, int m){
+bool down(int i, int j, char (*maze)[4], int n, int m){
   i=i+1; 
-  if (i<0 || i>n || j<0 || j>m || maze[i][j]=='1' || maze[i][j]=='x'){
+  if (i<0 || i>=n || j<0 || j>=m || maze[i][j]=='1' || maze[i][j]=='x'){
     return false;
   }else 
     return true;
 }
 
-bool left(int i, int j, char **maze, int n, int m){
+bool left(int i, int j, char (*maze)[4], int n, int m){
   j=j-1; 
-  if (i<0 || i>n || j<0 || j>m || maze[i][j]=='1' || maze[i][j]=='x'){
+  if (i<0 || i>=n || j<0 || j>=m || maze[i][j]=='1' || maze[i][j]=='x'){
     return false;
   }else 
     return true;
 }
 
-bool right(int i, int j, char **maze, int n, int m){
+bool right(int i, int j, char (*maze)[4], int n, int m){
   j=j+1; 
-  if (i<0 || i>n || j<0 || j>m || maze[i][j]=='1' || maze[i][j]=='x'){
+  if (i<0 || i>=n || j<0 || j>=m || maze[i][j]=='1' || maze[i][j]=='x'){
     return false;
-  }else 
+  }else {
     return true;
+}
+
 }
 
 //moving functions
 void move_up(int *i, int *j){
-  i--;
+  (*i)--;
 }
 
 void move_down(int *i, int *j){
-  i++;
+  (*i)++;
 }
 
 void move_right(int *i, int *j){
-  j++;
+  (*j)++;
 }
 
 void move_left(int *i, int *j){
-  j--;
+  (*j)--;
 }
 
 //backtracing function to find if we're stuck and need to go back
-bool stuck(int i, int j, char **maze, Stack p, int n, int m){
+bool stuck(int i, int j, char (*maze)[4], Stack p, int n, int m){
     if (TopStack(p)==1 && !down(i,j,maze,n,m) && !right(i,j,maze,n,m) && !left(i,j,maze,n,m)){
         return false;
     }else if(TopStack(p)==2 && !up(i,j,maze,n,m) && !right(i,j,maze,n,m) && !left(i,j,maze,n,m)){
         return false;
     }else if(TopStack(p)==3 && !up(i,j,maze,n,m) && !right(i,j,maze,n,m) && !down(i,j,maze,n,m)){
         return false;
-    }else if(TopStack(p)==3 && !up(i,j,maze,n,m) && !left(i,j,maze,n,m) && !down(i,j,maze,n,m)){
+    }else if(TopStack(p)==4 && !up(i,j,maze,n,m) && !left(i,j,maze,n,m) && !down(i,j,maze,n,m)){
         return false;
     }else 
       return true;
 }
 
 //now if we're stuck we need to get out like this
-void escape(int *i, int *j, char **maze, Stack *p){
-    int I=&i;
-    int J=&j;
+void escape(int *i, int *j, char (*maze)[4], Stack *p){
+    
     int x;
-    if (TopStack(p)==1){
-        i++;
-        maze[I][J]='0';
-        x=pop(&p);
-    }else if(TopStack(p)==2){
-        i--;
-        maze[I][J]='0';
-        x=pop(&p);
-    }else if(TopStack(p)==3){
-        j++;
-        maze[I][J]='0';
-        x=pop(&p);
-    }else if(TopStack(p)==3){
-        j--;
-        maze[I][J]='0';
-        x=pop(&p);
+    if (TopStack(*p)==1){
+        (*i)++;
+        maze[*i][*j]='0';
+    
+    }else if(TopStack(*p)==2){
+        (*i)--;
+        maze[*i][*j]='0';
+        
+    }else if(TopStack(*p)==3){
+        (*j)++;
+        maze[*i][*j]='0';
+        
+    }else if(TopStack(*p)==3){
+        (*j)--;
+        maze[*i][*j]='0';
+        
     }
 }
 
 //function iterative to find a path
-bool find_path(int n, int m, char **maze, int i, int j){
+bool find_path(int n, int m, char (*maze)[4], int i, int j){
     Stack p;
     p=initStack();
+    int x;
     char prv;
     while(up(i,j,maze,n,m) || down(i,j,maze,n,m) || left(i,j,maze,n,m) || right(i,j,maze,n,m)){
          
         prv=maze[i][j];
-
+        push(&p,1);
         while(prv!='E' && !stuck(i,j,maze,p,n,m)){
+            x=pop(&p);
             while (up(i,j,maze,n,m)){
                 push(&p,1);//up=1
                 prv=maze[i][j];
@@ -135,7 +138,7 @@ bool find_path(int n, int m, char **maze, int i, int j){
         if(prv='E')
           return true;
         else{
-           escape(&i,&j,maze,p);
+           escape(&i,&j,maze,&p);
         }
     }
      
@@ -145,7 +148,19 @@ bool find_path(int n, int m, char **maze, int i, int j){
 
 int main(){
 
+    
+    char maze[4][4] = {
+        {'S','1','1','1'},
+        {'1','0','1','0'},
+        {'0','0','1','0'},
+        {'1','1','1','E'}
+        
+    };
+
+    if(find_path(4,4,maze,0,0))
+      printf("path found!!!\n");
+    else
+      printf("path not found TT\n");
+
     return 0;
 }
-
-
