@@ -6,6 +6,8 @@
 // tryin to fix abdou's solution i did NOT USE the while kheft mnou
 // update i just fixed canMove and moveTheSmallest +deleted count + i added my own solution (display without doing the moves) i couldn't try the code without pushing it
 
+// DO NOT TRY TO RUN IT !!!!!!!!!!
+
 // this function checks if there is a possibility to move a disk whcih is not the smallest one . cause we need to move them first to where they can be moved , then when we can't move anyone , we do move the smallest one 
 
 bool canMove(char *x,Stack SA, Stack SB, Stack SC) {
@@ -34,14 +36,12 @@ bool canMove(char *x,Stack SA, Stack SB, Stack SC) {
     }
 
     if (!IsEmptyStack(SC) && (TopStack(SC) != 1)){
-        if {
-            if (IsEmptyStack(SA) || TopStack(SC) < TopStack(SA)){
-                return true;
-            }
-            if (IsEmptyStack(SB) || TopStack(SC) < TopStack(SB)){
-                return true;
-            }
-        } 
+        if (IsEmptyStack(SA) || TopStack(SC) < TopStack(SA)){
+            return true;
+        }
+        if (IsEmptyStack(SB) || TopStack(SC) < TopStack(SB)){
+            return true;
+        }    
     }
 
     return false;
@@ -207,7 +207,7 @@ void hanoi_display(int n){
 // my solution (displaying the moves with doin them)
 
 int main(){
-    int mov,N;
+    int N;
     char x;
     Stack S1,S2,S3;
 
@@ -225,14 +225,14 @@ int main(){
     for (int i=1 ; i<=N ; i++){
         push(&S1, (N-i+1)); 
     }
-
-    count = 0;
-    while(move <= pow(2,N)){
+    int mov =0;
+    while(mov <= pow(2,N)){
         if (canMove(&x,S1,S2,S3)){
             moveNotSmallestDisk(&S1,&S2,&S3);
         }
         else{
             moveTheSmallestDisk(N,&x,&S1,&S2,&S3);
         }
+        mov++;
     }
 }
