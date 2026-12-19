@@ -4,7 +4,7 @@
 #include <math.h>//for func pow
 #include "StackList.c"
 // tryin to fix abdou's solution i did NOT USE the while kheft mnou
-// update i just fixed canMove and moveTheSmallest ++ i added my own solution (display without doing the moves) i couldn't try the code without pushing it
+// update i just fixed canMove and moveTheSmallest +deleted count + i added my own solution (display without doing the moves) i couldn't try the code without pushing it
 
 // this function checks if there is a possibility to move a disk whcih is not the smallest one . cause we need to move them first to where they can be moved , then when we can't move anyone , we do move the smallest one 
 
@@ -33,8 +33,8 @@ bool canMove(char *x,Stack SA, Stack SB, Stack SC) {
         else {*x='B';}
     }
 
-    if (!IsEmptyStack(SC)){
-        if (TopStack(SB) != 1){
+    if (!IsEmptyStack(SC) && (TopStack(SC) != 1)){
+        if {
             if (IsEmptyStack(SA) || TopStack(SC) < TopStack(SA)){
                 return true;
             }
@@ -49,7 +49,7 @@ bool canMove(char *x,Stack SA, Stack SB, Stack SC) {
 
 // this function moves the smallest disk to where it should be placed
 
-void moveTheSmallestDisk(int num, int *count,char *x , Stack *SA , Stack *SB , Stack *SC){
+void moveTheSmallestDisk(int num,char *x , Stack *SA , Stack *SB , Stack *SC){
     if (num % 2 == 0){
         if (*x=='A'){
             pop(&(*SA));
@@ -61,13 +61,11 @@ void moveTheSmallestDisk(int num, int *count,char *x , Stack *SA , Stack *SB , S
                 pop(&(*SB));
                 push(&(*SC) , 1);
                 printf("move disk 1 from B to C \n");
-                (*count)++;
             }
             else{
                 pop(&(*SC));
                 push(&(*SA) , 1);
                 printf("move disk 1 from C to A\n");
-                (*count)--;
             }
         }
         return; 
@@ -76,7 +74,6 @@ void moveTheSmallestDisk(int num, int *count,char *x , Stack *SA , Stack *SB , S
         pop(&(*SA));
         push(&(*SC) , 1);
         printf("move disk 1 from A to C \n");
-        (*count)++;
     }
     else{
         if (*x=='B'){
@@ -88,12 +85,11 @@ void moveTheSmallestDisk(int num, int *count,char *x , Stack *SA , Stack *SB , S
             pop(&(*SC));
             push(&(*SB) , 1);
             printf("move disk 1 from C to B\n");
-            (*count)--;
         }
     }
 }
 
-void moveNotSmallestDisk(Stack *SA ,int *count, Stack *SB , Stack *SC){
+void moveNotSmallestDisk(Stack *SA , Stack *SB , Stack *SC){
     int poppedValue;
     if (!IsEmptyStack(*SA)){
         if (IsEmptyStack(*SB)){
@@ -105,7 +101,6 @@ void moveNotSmallestDisk(Stack *SA ,int *count, Stack *SB , Stack *SC){
             poppedValue = pop(&(*SA));
             push(&(*SC),poppedValue);
             printf("move disk %d from A to C\n",poppedValue);
-            (*count)++;
         }
         else{
             if (TopStack(*SA) < TopStack(*SB)){
@@ -117,7 +112,6 @@ void moveNotSmallestDisk(Stack *SA ,int *count, Stack *SB , Stack *SC){
                 poppedValue = pop(&(*SA));
                 push(&(*SC),poppedValue);
                 printf("move disk %d from A to C\n",poppedValue);
-                (*count)++;
             }
         }
     }
@@ -131,7 +125,6 @@ void moveNotSmallestDisk(Stack *SA ,int *count, Stack *SB , Stack *SC){
             poppedValue = pop(&(*SB));
             push(&(*SC),poppedValue);
             printf("move disk %d from B to C\n",poppedValue);
-            (*count)++;
         }
         else{
             if (TopStack(*SB) < TopStack(*SA)){
@@ -143,7 +136,6 @@ void moveNotSmallestDisk(Stack *SA ,int *count, Stack *SB , Stack *SC){
                 poppedValue = pop(&(*SB));
                 push(&(*SC),poppedValue);
                 printf("move disk %d from B to C\n",poppedValue);
-                (*count)++;
             }
         }
     }
@@ -152,26 +144,22 @@ void moveNotSmallestDisk(Stack *SA ,int *count, Stack *SB , Stack *SC){
             poppedValue = pop(&(*SC));
             push(&(*SA),poppedValue);
             printf("move disk %d from C to A\n",poppedValue);
-            (*count)--;
         }
         else if (IsEmptyStack(*SB)){
             poppedValue = pop(&(*SC));
             push(&(*SB),poppedValue);
             printf("move disk %d from C to B\n",poppedValue);
-            (*count)--;
         }
         else{
             if (TopStack(*SC) < TopStack(*SA)){
                 poppedValue = pop(&(*SC));
                 push(&(*SA),poppedValue);
                 printf("move disk %d from C to A\n",poppedValue);
-                (*count)--;
             }
             else{
                 poppedValue = pop(&(*SC));
                 push(&(*SB),poppedValue);
                 printf("move disk %d from C to B\n",poppedValue);
-                (*count)--;
             }
         }
     }
@@ -219,7 +207,7 @@ void hanoi_display(int n){
 // my solution (displaying the moves with doin them)
 
 int main(){
-    int count,N;
+    int mov,N;
     char x;
     Stack S1,S2,S3;
 
@@ -239,12 +227,12 @@ int main(){
     }
 
     count = 0;
-    while(count <= N){
+    while(move <= pow(2,N)){
         if (canMove(&x,S1,S2,S3)){
-            moveNotSmallestDisk(&S1,&count,&S2,&S3);
+            moveNotSmallestDisk(&S1,&S2,&S3);
         }
         else{
-            moveTheSmallestDisk(N,&count,&x,&S1,&S2,&S3);
+            moveTheSmallestDisk(N,&x,&S1,&S2,&S3);
         }
     }
 }
