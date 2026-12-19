@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "bibfortask22.c"
+#include "bibfortask22(rahim).c"
 #include <stdbool.h>
 
 int n ;
