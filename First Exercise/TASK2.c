@@ -25,6 +25,7 @@ bool canMove(Stack SA , Stack SB , Stack SC){
             }
         }
     }
+    
     else if (!IsEmptyStack(SB)){
         if (TopStack(SB) == 1){
             secondBool = false;
@@ -61,6 +62,7 @@ bool canMove(Stack SA , Stack SB , Stack SC){
             }
         }
     }
+    
     return (thirdBool || secondBool || firstBool);
 }
 
