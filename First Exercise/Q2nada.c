@@ -16,7 +16,7 @@ bool canMove(Stack a, Stack b) {
 }
 
 
-//  my own pov to his solution 
+// my pov on his solution 
 
 void moveEven(Stack SA, Stack SB, Stack SC){
     int poppedValue;
@@ -91,16 +91,20 @@ int main(){
     for (int i = 1; i <= mov; i++) {
 
         if (N % 2 == 0) {
-            if (i % 2 == 1)
+            if (i % 2 == 1){
                 moveEven(&S1,&S2,&S3);
-            else
+            }
+            else{
                 moveOdd(&S1,&S2,&S3);
+            }
         }
         else {
-            if (i % 2 == 1)
+            if (i % 2 == 1){
                 moveOdd(&S1,&S2,&S3);
-            else
+            }
+            else{
                 moveEven(&S1,&S2,&S3);
+            }
         }
     }
 
