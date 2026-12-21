@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <math.h>//for func pow
 #include "StackList.c"
+
 // tryin to fix abdou's solution
 // i am not sure about the main
 // this function checks if there is a possibility to move a disk whcih is not the smallest one . cause we need to move them first to where they can be moved , then when we can't move anyone , we do move the smallest one 
@@ -14,7 +15,6 @@ bool canMove(Stack a, Stack b) {
     return (TopStack(a)<TopStack(b));
 
 }
-
 
 // my pov on his solution 
 
@@ -40,6 +40,7 @@ void moveEven(Stack SA, Stack SB, Stack SC){
     }
 
 }
+
 void moveOdd(Stack SA, Stack SB, Stack SC){
     int poppedValue;
     if (canMove(SA,SC)){
@@ -85,12 +86,10 @@ int main(){
     for (int i=1 ; i<=N ; i++){
         push(&S1, (N-i+1)); 
     }
-
     int mov = pow(2,N) - 1;
-
     for (int i = 1; i <= mov; i++) {
-
         if (N % 2 == 0) {
+            
             if (i % 2 == 1){
                 moveEven(&S1,&S2,&S3);
             }
@@ -107,6 +106,5 @@ int main(){
             }
         }
     }
-
     return 0;
 }
