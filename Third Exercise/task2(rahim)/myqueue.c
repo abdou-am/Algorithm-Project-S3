@@ -50,8 +50,8 @@ void Enqueue(Queue* q,patient x)
     new->next=NULL ;
     if(isEmptyQueue(*q))
     {
-       q->head=new ;
-       q->tail=new ; 
+    q->head=new ;
+    q->tail=new ; 
     }else
     {
         q->tail->next=new ;
