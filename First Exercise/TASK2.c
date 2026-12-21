@@ -6,60 +6,64 @@
 // this function checks if there is a possibility to move a disk whcih is not the smallest one . cause we need to move them first to where they can be moved , then when we can't move anyone , we do move the smallest one 
 
 bool canMove(Stack SA , Stack SB , Stack SC){
+    bool firstBool,secondBool,thirdBool;
     if (!IsEmptyStack(SA)){
         if (TopStack(SA) == 1){
-            return false;
+            firstBool = false;
         }
         else{
             if ((IsEmptyStack(SB)) || (IsEmptyStack(SC))){
-                return true;
+                firstBool = true;
             }
             else{
                 if ((TopStack(SA) > TopStack(SB)) && (TopStack(SA) > TopStack(SC))){
-                    return false;
+                    firstBool = false;
                 }
                 else{
-                    return true;
+                    firstBool = true;
                 }
             }
         }
     }
+    
     else if (!IsEmptyStack(SB)){
         if (TopStack(SB) == 1){
-            return false;
+            secondBool = false;
         }
         else{
             if ((IsEmptyStack(SA)) || (IsEmptyStack(SC))){
-                return true;
+                secondBool = true;
             }
             else{
                 if ((TopStack(SB) > TopStack(SA)) && (TopStack(SB) > TopStack(SC))){
-                    return false;
+                    secondBool = false;
                 }
                 else{
-                    return true;
+                    secondBool = true;
                 }
             }
         }
     }
     else {
         if (TopStack(SC) == 1){
-            return false;
+            thirdBool = false;
         }
         else{
             if ((IsEmptyStack(SA)) || (IsEmptyStack(SB))){
-                return true;
+                thirdBool = true;
             }
             else{
                 if ((TopStack(SC) > TopStack(SA)) && (TopStack(SC) > TopStack(SB))){
-                    return false;
+                    thirdBool = false;
                 }
                 else{
-                    return true;
+                    thirdBool = true;
                 }
             }
         }
     }
+    
+    return (thirdBool || secondBool || firstBool);
 }
 
 // this function moves the smallest disk to where it should be placed
@@ -84,7 +88,6 @@ void moveTheSmallestDisk(int num, int *counter , Stack *SA , Stack *SB , Stack *
                         pop(&(*SC));
                         push(&(*SA) , 1);
                         printf("move disk 1 from C to A\n");
-                        (*counter)--;
                     }
                 }
             }
@@ -109,7 +112,6 @@ void moveTheSmallestDisk(int num, int *counter , Stack *SA , Stack *SB , Stack *
                         pop(&(*SC));
                         push(&(*SB) , 1);
                         printf("move disk 1 from C to B\n");
-                        (*counter)--;
                     }
                 }
             }
@@ -177,26 +179,23 @@ void moveNotSmallestDisk(Stack *SA ,int *counter, Stack *SB , Stack *SC){
             poppedValue = pop(&(*SC));
             push(&(*SA),poppedValue);
             printf("move disk %d from C to A\n",poppedValue);
-            (*counter)--;
         }
         else if (IsEmptyStack(*SB)){
             poppedValue = pop(&(*SC));
             push(&(*SB),poppedValue);
             printf("move disk %d from C to B\n",poppedValue);
-            (*counter)--;
+            (*counter)++;
         }
         else{
             if (TopStack(*SC) < TopStack(*SA)){
                 poppedValue = pop(&(*SC));
                 push(&(*SA),poppedValue);
                 printf("move disk %d from C to A\n",poppedValue);
-                (*counter)--;
             }
             else{
                 poppedValue = pop(&(*SC));
                 push(&(*SB),poppedValue);
                 printf("move disk %d from C to B\n",poppedValue);
-                (*counter)--;
             }
         }
     }
