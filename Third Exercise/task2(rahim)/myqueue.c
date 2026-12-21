@@ -1,14 +1,12 @@
 #include<stdio.h>
 #include<stdbool.h>
 #include<stdlib.h>
-typedef struct patient
-{
-    int matricle ;
-    int perioriti ;  
+typedef struct patient{
+    int matricule ;
+    int priority ;  
 }patient;
 
-typedef struct node
-{
+typedef struct node{
     patient data;
     struct node* next ;
 }node;
@@ -38,8 +36,8 @@ patient HeadQueue(Queue q)
     patient tmp={0,0};
     if (!isEmptyQueue(q))
     {
-        tmp.matricle =q.head->data.matricle;
-        tmp.perioriti=q.head->data.perioriti ;
+        tmp.matricule =q.head->data.matricule;
+        tmp.priority=q.head->data.priority ;
     }else{
         printf("error") ;
     }

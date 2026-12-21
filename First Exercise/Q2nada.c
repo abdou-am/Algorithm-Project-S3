@@ -2,7 +2,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 #include <math.h>//for func pow
-#include "StackList.c"
+#include "Stackv2.c"
 
 // tryin to fix abdou's solution
 // i am not sure about the main
@@ -11,7 +11,7 @@
 bool canMove(Stack a, Stack b) {
     
     if(IsEmptyStack(a)){ return false; }
-    if(IsEmptyStack(a)){ return true; }
+    if(IsEmptyStack(b)){ return true; }
     return (TopStack(a)<TopStack(b));
 
 }

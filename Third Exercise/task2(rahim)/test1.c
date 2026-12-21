@@ -2,120 +2,115 @@
 #include "myqueue.c"
 #include "myStack.c"
 
-void addone(Queue *q,patient new) ;
-void displaylisofmalade (Queue *q) ;
-void jwzwahed(Queue* q) ;
-Stack reverseStack(Stack s);
 
-
-int main (){
-    int numdepatient =1 ;
-    patient new ;
-    int choose=0 ;
-    int b ,per;
-    Queue lesmalade=InitQueue() ;
-    do
-    {
-        do
-        {
-            printf("do you want to add patien ?(if yes --> 1 if no --> 0): ") ;
-            scanf("%d",&b) ;
-        } while (b!=1&&b!=0);
-        if(b==1)
-        {
-            do
-            {
-                printf("give the periorti of this patint ") ;
-                scanf("%d",&per) ;
-            } while (per>3 ||per<1);
-            new.matricle=numdepatient ;
-            new.perioriti=per ;
-            addone(&lesmalade,new) ;
-            numdepatient=numdepatient+1 ;
-            printf("l`ordre de patient est :\n") ;
-            displaylisofmalade(&lesmalade) ;
-        }else if(b==0 && !isEmptyQueue(lesmalade))
-        {
-            jwzwahed(&lesmalade) ;
-            displaylisofmalade(&lesmalade) ;
-        }
-        if (isEmptyQueue(lesmalade))
-        {
-            do
-            {
-                printf("do you want to exit the program ?(if yes --> 1 if no --> 0): ") ;
-                scanf("%d",&choose) ;
-            }while(choose!=1&&choose!=0) ;
-        }
-    } while (choose!=1);
-    
-    return 0 ;
+Stack reverseStack(Stack stack) {
+    Stack RS = initStack();
+    patient x;
+    while (!IsEmptyStack(stack)) {
+        x = pop(&stack);
+        push(&RS, x);
+    }
+    return RS;
 }
 
-void addone(Queue *q, patient new)
-{
-    Stack s = initStack(), s2;
+void addPatient(Queue *Q, patient newPatient) {
+
+    Stack  S = initStack(), TS;
     patient x;
-    int fini = 0;
+    int stop = 0;
 
-    while (!isEmptyQueue(*q))
-    {
-        x = Dequeue(q);
-        push(&s, x);
+    while (!isEmptyQueue(*Q)) {
+        x = Dequeue(Q);
+        push(&S, x);
     }
-    s2 = reverseStack(s);
 
-    while (!IsEmptyStack(s2) && !fini)
-    {
-        x = pop(&s2);
-        if (x.perioriti <= new.perioriti)
-            Enqueue(q, x);
-        else
-        {
-            push(&s2, x);
-            fini = 1;
+    TS = reverseStack(S);
+
+    while (!IsEmptyStack(TS) && !stop) {
+        x = pop(&TS);
+
+        if (x.priority <= newPatient.priority) {
+            Enqueue(Q, x);
+        }
+        else {
+            push(&TS, x);
+            stop = 1;
         }
     }
-    Enqueue(q, new);
-    while (!IsEmptyStack(s2))
-    {
-        x = pop(&s2);
-        Enqueue(q, x);
+
+    Enqueue(Q, newPatient);
+
+    while (!IsEmptyStack(TS)) {
+        x = pop(&TS);
+        Enqueue(Q, x);
     }
 }
-void displaylisofmalade(Queue *q){
-    Stack s=initStack() ,s2=initStack();
-    patient x;
-    while (!isEmptyQueue(*q))
-    {
-        x=Dequeue(q) ;
-        printf("le patient num : %d de la perioriter : %d\n",x.matricle,x.perioriti) ;
-        push(&s,x) ;
-    }
-    printf("\n\n") ;
-    s2=reverseStack(s) ;
-    while (!IsEmptyStack(s2))
-    {
-        x=pop(&s2) ;
-        Enqueue(q,x) ;
-    }
-    return ;
-}
-void jwzwahed(Queue* q) 
-{
-    patient x=Dequeue(q) ;
-    printf("the patient nember : %d is done \n\n" ,x.matricle) ;
-    return ;
-}
-Stack reverseStack(Stack s)
-{
-    Stack rs = initStack();
+
+void displayPatients(Queue *Q) {
+
+    Stack stack = initStack(), TS = initStack();
     patient x;
 
-    while (!IsEmptyStack(s))
-    {
-        x = pop(&s);
-        push(&rs, x);
+    while (!isEmptyQueue(*Q)) {
+        x = Dequeue(Q);
+
+        printf("Patient Number: %d\nPriority: %d\n",x.matricule,x.priority);
+
+        push(&stack, x);
     }
-    return rs;
+
+    printf("\n\n");
+
+    TS = reverseStack(stack);
+
+    while (!IsEmptyStack(TS)) {
+        x = pop(&TS);
+        Enqueue(Q, x);
+    }
+}
+
+void treatPatient(Queue *Q) {
+    patient x = Dequeue(Q);
+    printf("Patient Number: %d is done.\n\n",x.matricule);
+}
+
+int main() {
+
+    int patientNumber = 1;
+    patient newPatient;
+    int exitChoice = 0;
+    int addChoice, priority;
+    Queue patientQueue = InitQueue();
+
+    do {
+        do {
+            printf("Do you want to add a new patient? (Yes: 1 / No: 0): ");
+            scanf("%d", &addChoice);
+        } while (addChoice != 1 && addChoice != 0);
+        if (addChoice == 1) {
+            do {
+                printf("Enter the patient's priority: ");
+                scanf("%d", &priority);
+            } while (priority < 1 || priority > 3);
+
+            newPatient.matricule = patientNumber;
+            newPatient.priority = priority;
+            addPatient(&patientQueue, newPatient);
+            patientNumber++;
+            printf("The order of patients is:\n");
+            displayPatients(&patientQueue);
+        }
+        else if (addChoice == 0 && !isEmptyQueue(patientQueue)) {
+            treatPatient(&patientQueue);
+            displayPatients(&patientQueue);
+        }
+        if (isEmptyQueue(patientQueue)) {
+            do {
+                printf("Do you want to exit the program? (Yes: 1 / No: 0): ");
+                scanf("%d", &exitChoice);
+            } while (exitChoice != 1 && exitChoice != 0);
+        }
+    } while (exitChoice != 1);
+
+    return 0;
 }

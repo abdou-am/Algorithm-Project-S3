@@ -145,7 +145,7 @@ bool find_path(int n, int m, char **maze, int i, int j){
 
 int main(){
 
-    return 0;
+  return 0;
 }
 
 
