@@ -143,7 +143,7 @@ int main(int argc, char *argv[]) {
         bench();
         return 0;
     }
-    printf("n = ");
+    printf("n = "); //y printi
     scanf("%d", &n);
     if (n < 1 || n > MAXD) {
         printf("n must be between 1 and %d\n", MAXD);
