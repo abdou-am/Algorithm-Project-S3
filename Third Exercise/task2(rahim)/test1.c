@@ -84,12 +84,12 @@ int main() {
 
     do {
         do {
-            printf("Do you want to add a new patient? (Yes: 1 / No: 0): ");
+            printf("Do you want to: \n0. Treat next patient \n1. Add a patient\n Enter your choice:");
             scanf("%d", &addChoice);
         } while (addChoice != 1 && addChoice != 0);
         if (addChoice == 1) {
             do {
-                printf("Enter the patient's priority: ");
+                printf("\nEnter the patient's priority: ");
                 scanf("%d", &priority);
             } while (priority < 1 || priority > 3);
 
