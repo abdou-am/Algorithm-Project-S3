@@ -10,32 +10,32 @@ bool up(int i, int j, char **maze, int n, int m){
   i=i-1; 
   if (i<0 || i>n || j<0 || j>m || maze[i][j]=='1' || maze[i][j]=='x'){
     return false;
-  }else 
-    return true;
+  }
+  return true;
 }
 
 bool down(int i, int j, char **maze, int n, int m){
   i=i+1; 
   if (i<0 || i>n || j<0 || j>m || maze[i][j]=='1' || maze[i][j]=='x'){
     return false;
-  }else 
-    return true;
+  }
+  return true;
 }
 
 bool left(int i, int j, char **maze, int n, int m){
   j=j-1; 
   if (i<0 || i>n || j<0 || j>m || maze[i][j]=='1' || maze[i][j]=='x'){
     return false;
-  }else 
-    return true;
+  } 
+  return true;
 }
 
 bool right(int i, int j, char **maze, int n, int m){
   j=j+1; 
   if (i<0 || i>n || j<0 || j>m || maze[i][j]=='1' || maze[i][j]=='x'){
     return false;
-  }else 
-    return true;
+  } 
+  return true;
 }
 
 //moving functions
@@ -59,14 +59,17 @@ void move_left(int *i, int *j){
 bool stuck(int i, int j, char **maze, Stack p, int n, int m){
     if (TopStack(p)==1 && !down(i,j,maze,n,m) && !right(i,j,maze,n,m) && !left(i,j,maze,n,m)){
         return false;
-    }else if(TopStack(p)==2 && !up(i,j,maze,n,m) && !right(i,j,maze,n,m) && !left(i,j,maze,n,m)){
-        return false;
-    }else if(TopStack(p)==3 && !up(i,j,maze,n,m) && !right(i,j,maze,n,m) && !down(i,j,maze,n,m)){
-        return false;
-    }else if(TopStack(p)==3 && !up(i,j,maze,n,m) && !left(i,j,maze,n,m) && !down(i,j,maze,n,m)){
-        return false;
-    }else 
-      return true;
+    }
+    if(TopStack(p)==2 && !up(i,j,maze,n,m) && !right(i,j,maze,n,m) && !left(i,j,maze,n,m)){
+    return false;
+    } 
+    if(TopStack(p)==3 && !up(i,j,maze,n,m) && !right(i,j,maze,n,m) && !down(i,j,maze,n,m)){
+      return false;
+    }
+    if(TopStack(p)==3 && !up(i,j,maze,n,m) && !left(i,j,maze,n,m) && !down(i,j,maze,n,m)){
+      return false;
+    }
+    return true;
 }
 
 //now if we're stuck we need to get out like this
@@ -99,7 +102,6 @@ bool find_path(int n, int m, char **maze, int i, int j){
     p=initStack();
     char prv;
     while(up(i,j,maze,n,m) || down(i,j,maze,n,m) || left(i,j,maze,n,m) || right(i,j,maze,n,m)){
-         
         prv=maze[i][j];
 
         while(prv!='E' && !stuck(i,j,maze,p,n,m)){
@@ -132,14 +134,12 @@ bool find_path(int n, int m, char **maze, int i, int j){
             }
         }
 
-        if(prv='E')
-          return true;
-        else{
-           escape(&i,&j,maze,p);
-        }
+        if(prv='E'){return true;}
+        
+        escape(&i,&j,maze,p);
     }
-     
-     return false;
+    
+    return false;
 
 }
 
