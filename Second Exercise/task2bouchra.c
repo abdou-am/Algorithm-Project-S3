@@ -59,6 +59,18 @@ void move_left(int *i, int *j){
 
 //backtracing function to find if we're stuck and need to go back
 bool stuck(int i, int j, char (*maze)[4], Stack p, int n, int m){
+<<<<<<< HEAD
+    if (TopStack(p)==1 && !down(i,j,maze,n,m) && !right(i,j,maze,n,m) && !left(i,j,maze,n,m))
+        return true;
+    if(TopStack(p)==2 && !up(i,j,maze,n,m) && !right(i,j,maze,n,m) && !left(i,j,maze,n,m))
+        return true;
+    if(TopStack(p)==3 && !up(i,j,maze,n,m) && !right(i,j,maze,n,m) && !down(i,j,maze,n,m))
+        return true;
+    if(TopStack(p)==4 && !up(i,j,maze,n,m) && !left(i,j,maze,n,m) && !down(i,j,maze,n,m))
+        return true;
+    
+    return false;
+=======
     if (TopStack(p)==1 && !down(i,j,maze,n,m) && !right(i,j,maze,n,m) && !left(i,j,maze,n,m)){
         return false;
     }else if(TopStack(p)==2 && !up(i,j,maze,n,m) && !right(i,j,maze,n,m) && !left(i,j,maze,n,m)){
@@ -69,6 +81,7 @@ bool stuck(int i, int j, char (*maze)[4], Stack p, int n, int m){
         return false;
     }else 
       return true;
+>>>>>>> e8ddb6d1325c24eb688d71c9e113338edccbe34b
 }
 
 //now if we're stuck we need to get out like this
