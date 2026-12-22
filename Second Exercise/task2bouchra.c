@@ -136,7 +136,7 @@ bool find_path(int n, int m, char (*maze)[4], int i, int j){
 
         if(prv='E')
             return true;
-        escape(&i,&j,maze,p);
+        escape(&i,&j,maze,&p);
     }
     
     return false;
