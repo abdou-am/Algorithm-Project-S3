@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include "myqueue.c"
 #include "myStack.c"
 
 

@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include <stdlib.h>
+#include "myqueue.c"
 
 typedef struct cell{
     patient data ;
