@@ -13,12 +13,12 @@ void full_pacman(int n, int m, char ***path) {//i putted ** vs redha *** idk why
     }
 }
 //task 1 recursive solution
-bool find_path(int n, int m, char ***path, int i, int j) {
+bool find_path(int n, int m, char **path, int i, int j) {
     if (i < 0 || i >= n || j < 0 || j >= m ||
-        (*path)[i][j] == '1' || (*path)[i][j] == '*') {
+        path[i][j] == '1' || path[i][j] == '*') {
         return false;
     }
-    if ((*path)[i][j] == 'E') {
+    if (path[i][j] == 'E') {
         return true;
     }
     char old = path[i][j];// Store the original value before marking it
@@ -42,6 +42,7 @@ bool find_path(int n, int m, char ***path, int i, int j) {
     path[i][j] = old;
     return false;
 }
+//task 3 function to print the path
 void print_path(int n, int m, char **path) {
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < m; j++) {

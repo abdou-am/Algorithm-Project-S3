@@ -1,19 +1,14 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include <stdlib.h>
-// defining each element of the stack as a cell
+#include "myqueue.c"
 
 typedef struct cell{
-    int data ;
+    patient data ;
     struct cell *next ;
 } Cell ;
 
-// defining the stack as a pointer to the first cell of the stack
-
-
 typedef  Cell *Stack ;
-
-// defining the stack primitives
 
 Stack initStack (){
     return NULL ;
@@ -25,18 +20,19 @@ bool IsEmptyStack(Stack p){
 }
 
 
-int TopStack(Stack s){
+patient TopStack(Stack s){
     if(!IsEmptyStack(s)){
         return (s->data);
     }
     else{
         printf("Error, the stack is empty you can not TOP");
-        return -1;
+        patient x={0,0} ;
+        return x;
     }
 }
 
 
-void push(Stack *s,int x){
+void push(Stack *s,patient x){
     Stack s2;
     s2=malloc(sizeof(Cell)) ;
     if(s2==NULL){
@@ -49,9 +45,9 @@ void push(Stack *s,int x){
 }
 
 
-int pop(Stack *s){
+patient pop(Stack *s){
     if(!IsEmptyStack(*s)){
-        int x=(*s)->data ;
+        patient x=(*s)->data ;
         Stack temp=*s ;
         *s=(*s)->next ;
         free(temp);
@@ -59,6 +55,7 @@ int pop(Stack *s){
     }
     else{
         printf("Error, the stack is empty you can not POP");
-        return -1;
+        patient x={0,0} ;
+        return x;
     }
 }
