@@ -49,16 +49,17 @@ void displayPatients(Queue *Q) {
 
     Stack stack = initStack(), TS = initStack();
     patient x;
-
+    int i=1 ;
+    printf("la list des patients et leur ordre est :\n") ;
+    printf("===================V=======================\n");
     while (!isEmptyQueue(*Q)) {
         x = Dequeue(Q);
 
-        printf("Patient Number: %d\nPriority: %d\n",x.matricule,x.priority);
-
+        printf("{%d} Patient Number --> %d  ,Priority --> %d\n",i,x.matricule,x.priority);
+        i++ ;
         push(&stack, x);
     }
-
-    printf("\n\n");
+    printf("===================^=======================\n");
 
     TS = reverseStack(stack);
 
@@ -70,7 +71,9 @@ void displayPatients(Queue *Q) {
 
 void treatPatient(Queue *Q) {
     patient x = Dequeue(Q);
-    printf("Patient Number: %d is done.\n\n",x.matricule);
+    printf("===================V=======================\n\n");
+    printf("       Patient Number: %d is done.\n\n",x.matricule);
+    printf("===================^=======================\n");
 }
 
 int main() {
@@ -96,7 +99,6 @@ int main() {
             newPatient.priority = priority;
             addPatient(&patientQueue, newPatient);
             patientNumber++;
-            printf("The order of patients is:\n");
             displayPatients(&patientQueue);
         }
         else if (addChoice == 0 && !isEmptyQueue(patientQueue)) {
