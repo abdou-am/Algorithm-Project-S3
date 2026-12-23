@@ -27,7 +27,8 @@ void moveTheSmallestDisk(int num, Stack *SA, Stack *SB, Stack *SC) {
     if (!IsEmptyStack(*SA) && TopStack(*SA) == 1) {
         if (num % 2 == 0) {
             moveDisk(SA, SB, 'A', 'B');
-        } else {
+        } 
+        else {
             moveDisk(SA, SC, 'A', 'C');
         }
     } 
@@ -35,7 +36,8 @@ void moveTheSmallestDisk(int num, Stack *SA, Stack *SB, Stack *SC) {
     else if (!IsEmptyStack(*SB) && TopStack(*SB) == 1) {
         if (num % 2 == 0) {
             moveDisk(SB, SC, 'B', 'C');
-        } else {
+        } 
+        else {
             moveDisk(SB, SA, 'B', 'A');
         }
     } 
@@ -43,7 +45,8 @@ void moveTheSmallestDisk(int num, Stack *SA, Stack *SB, Stack *SC) {
     else {
         if (num % 2 == 0) {
             moveDisk(SC, SA, 'C', 'A');
-        } else {
+        } 
+        else {
             moveDisk(SC, SB, 'C', 'B');
         }
     }
@@ -80,9 +83,11 @@ void moveLegalDisk(Stack *first, char firstName, Stack *second, char secondName)
 void moveTNotheSmallestDisk(Stack *SA, Stack *SB, Stack *SC) {
     if (!IsEmptyStack(*SA) && TopStack(*SA) == 1) {
         moveLegalDisk(SB, 'B', SC, 'C');
-    } else if (!IsEmptyStack(*SB) && TopStack(*SB) == 1) {
+    } 
+    else if (!IsEmptyStack(*SB) && TopStack(*SB) == 1) {
         moveLegalDisk(SA, 'A', SC, 'C');
-    } else {
+    } 
+    else {
         /* Disk 1 is on C, so make the legal move between A and B. */
         moveLegalDisk(SA, 'A', SB, 'B');
     }
@@ -93,14 +98,11 @@ int main(void) {
     Stack SA;
     Stack SB;
     Stack SC;
-
-    printf("Enter the amount of disks: ");
-    if (scanf("%d", &numberOfDisks) != 1 || numberOfDisks <= 0) {
-        fprintf(stderr, "Please enter a positive whole number of disks.\n");
-        return EXIT_FAILURE;
-    }
-
-    /* Start with all disks on A, largest at the bottom and disk 1 on top. */
+    do{
+        printf("Enter the amount of disks: ");
+        scanf("%d", &numberOfDisks);
+    }while(numberOfDisks<=0);
+    // Start with all disks on A, largest at the bottom and disk 1 on top. 
     SA = initStack();
     SB = initStack();
     SC = initStack();
@@ -117,7 +119,7 @@ int main(void) {
     while (!IsEmptyStack(SA) || !IsEmptyStack(SB)) {
         moveTheSmallestDisk(numberOfDisks, &SA, &SB, &SC);
 
-        /* Do not make an extra move after the last disk reaches C. */
+        // Do not make an extra move after the last disk reaches C.
         if (!IsEmptyStack(SA) || !IsEmptyStack(SB)) {
             moveTNotheSmallestDisk(&SA, &SB, &SC);
         }
