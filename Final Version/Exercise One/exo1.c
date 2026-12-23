@@ -250,7 +250,7 @@ int main(void)
 
     while (1){
 
-        // ---------- menu ----------
+        //menu
         do{
             printf("\n================================\n");
             if (!played){
@@ -272,7 +272,7 @@ int main(void)
             return;
         }
 
-        // ---------- questions ----------
+        //questions
         do{
             printf("Do you want to display Task 1? (1 = Yes, 0 = No): ");
             b1 = -1;
