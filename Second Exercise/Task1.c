@@ -1,8 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
-//function to fill the pacman maze (both for recursive and iterative solutions)
-void full_pacman(int n, int m, char ***path) {//i putted ** vs redha *** idk why but it works
+
+// task 1 recersive function to solve the maze
+void fullMaze(int n, int m, char ***path) {
     *path = malloc(n * sizeof(char *));
     for (int i = 0; i < n; i++) {
         (*path)[i] = malloc(m * sizeof(char));
@@ -14,8 +15,7 @@ void full_pacman(int n, int m, char ***path) {//i putted ** vs redha *** idk why
 }
 //task 1 recursive solution
 bool find_path(int n, int m, char **path, int i, int j) {
-    if (i < 0 || i >= n || j < 0 || j >= m ||
-        path[i][j] == '1' || path[i][j] == '*') {
+    if (i < 0 || i >= n || j < 0 || j >= m ||path[i][j] == '1' || path[i][j] == '*') {
         return false;
     }
     if (path[i][j] == 'E') {
@@ -58,12 +58,12 @@ int main() {
     printf("Enter the number of columns: ");
     scanf("%d", &m);
     char **path;
-    full_pacman(n, m, &path);
+    fullMaze(n, m, &path);
     if (find_path(n, m, path, 0, 0)) {
-        printf("\nPacman found a path!\n");
+        printf("\n>> ESCAPE SUCCESSFUL! A WAY OUT HAS BEEN FOUND! <<\n");
     }
     else {
-        printf("\nPacman got stuck!\n");
+        printf("\n>> GAME OVER! NO ESCAPE ROUTE DISCOVERED! <<\n");
     }
     print_path(n, m, path);
     for (int i = 0; i < n; i++) {
