@@ -294,7 +294,7 @@ int main(void)
             scanf("%*[^\n]");
         } while (N <= 0 || N > max);
 
-        // ---------- new game ----------
+        //new game
         a1 = 1;
         for (int r = 0; r < 3; r++){ rod[r] = initStack(); } // A=0 ,B=1 ,C=2
 
