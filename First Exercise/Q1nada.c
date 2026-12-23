@@ -1,13 +1,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
-#include "bibfortask22(rahim).c"
+#include "StackList.c"
 
 void printdisks(Stack s) {
     if (IsEmptyStack(s)){return;}
 
     printdisks(s->next);
-    printf("[%d]", s->Coordonnées.i);
+    printf("[%d]", s->data);
 }
 
 void displayall(Stack rod[3]) {
@@ -26,10 +26,10 @@ void displayroadall(Stack rod[3],int N) {
         if (IsEmptyStack(rod[r])) {printf("|\n");}
         
         while (!IsEmptyStack(rod[r])) { 
-            ij x = pop(&rod[r]);
-            for (int t = 1; t <= N - x.i; t++) {printf(" ");}
+            int x = pop(&rod[r]);
+            for (int t = 1; t <= N - x; t++) {printf(" ");}
                 
-            for (int t = 1; t <= 2*x.i - 1; t++) {printf("#");}
+            for (int t = 1; t <= 2*x - 1; t++) {printf("#");}
                 
             printf("\n");
             push(&p, x);
@@ -43,8 +43,7 @@ void displayroadall(Stack rod[3],int N) {
 }
 
 void move(char from, char to, int N, int b1, int b2, Stack rod[3]) {
-    ij disk = pop(&rod[from - 'A']);
-    push(&rod[to - 'A'], disk);
+    push(&rod[to - 'A'], pop(&rod[from - 'A']));
 
     if (b1 == 1){displayall(rod);}
     if (b2 == 1){displayroadall(rod, N);}
@@ -57,11 +56,11 @@ void hanoi_recursive(int n, char A, char B, char C,int N, int b1 ,int b2 ,Stack 
         move(A, C,N, b1, b2, rod);
         return; 
     }
-    hanoi_recursive(n - 1, A, C, B, b1, b2, N,rod);
+    hanoi_recursive(n - 1, A, C, B, N, b1, b2,rod);
     printf("Move disk %d from %c to %c\n", n, A, C);
     move(A, C,N, b1, b2, rod);
 
-    hanoi_recursive(n - 1, B, A, C, b1, b2, N,rod);
+    hanoi_recursive(n - 1, B, A, C, N, b1, b2,rod);
 }
 
 int main() {
@@ -88,8 +87,7 @@ int main() {
         rod[r] = initStack();
 
     for (int i = N; i >= 1; i--) {
-        ij disk = {i, 0};   // i for the size of the disk and j idk i'll ask rahim 
-        push(&rod[0], disk);
+        push(&rod[0], i);
     }
 
     if (b1 == 1){displayall(rod);}
