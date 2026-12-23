@@ -269,7 +269,7 @@ int main(void)
         } while (choice != 1 && choice != 2);
 
         if (choice == 2){
-            break;
+            return;
         }
 
         // ---------- questions ----------
