@@ -7,7 +7,7 @@ typedef struct cell{
     int data ;
     struct cell *next ;
 } Cell ;
-
+x
 // defining the stack as a pointer to the first cell of the stack
 
 
