@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include "bibfortask22(rahim).c"
 #include <stdbool.h>
+#include <time.h>
 
 int n ;
 void fillmatrixe(int mat[n+1][n+1],char way[n+1][n+1]) ;
@@ -11,6 +12,8 @@ void displayway(char way[n+1][n+1]) ;
 
 int main ()
 {
+    clock_t Start ,end ;
+    double time_pased ;
     do
     {
         printf("give a valeu of n to the demention of the game (n>1) : " );
@@ -22,6 +25,7 @@ int main ()
     char way[n+1][n+1] ;
 
     fillmatrixe(mat,way) ;
+    Start=clock() ;
     bool b= chekifyes(mat,way);
     if (b)
     {
@@ -31,6 +35,10 @@ int main ()
     {
         printf("No ther is no Way :(") ;
     }
+
+    end=clock();
+    time_pased=(double)(end-Start)/CLOCKS_PER_SEC ;
+    printf("the time taken is = %.15f ",time_pased) ;
 
     return 0 ;
 }
