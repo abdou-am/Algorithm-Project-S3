@@ -1,26 +1,106 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
+#include "bibfortask22(rahim).c"
 
-void hanoi_recursive(int n, char A, char B, char C) {
+void printdisks(Stack s) {
+    if (IsEmptyStack(s)){return;}
+
+    printdisks(s->next);
+    printf("[%d]", s->Coordonnées.i);
+}
+
+void displayall(Stack rod[3]) {
+    for (int r = 0; r < 3; r++) {
+        printf("%c ={ ", 'A' + r);
+        printdisks(rod[r]);
+        printf(" }\n");
+    }
+    printf("\n");
+}
+
+void displayroadall(Stack rod[3],int N) {
+    for (int r = 0; r < 3; r++) {
+        Stack p = initStack();
+        int count = 0;
+        if (IsEmptyStack(rod[r])) {printf("|\n");}
+        
+        while (!IsEmptyStack(rod[r])) { 
+            ij x = pop(&rod[r]);
+            for (int t = 1; t <= N - x.i; t++) {printf(" ");}
+                
+            for (int t = 1; t <= 2*x.i - 1; t++) {printf("#");}
+                
+            printf("\n");
+            push(&p, x);
+            count++;
+        }
+        while (!IsEmptyStack(p)) {push(&rod[r], pop(&p));}
+        for (int i = 1; i <= count / 2; i++) { printf(" ");}
+        printf("%c\n", 'A' + r);
+    }
+    printf("\n");
+}
+
+void move(char from, char to, int N, int b1, int b2, Stack rod[3]) {
+    ij disk = pop(&rod[from - 'A']);
+    push(&rod[to - 'A'], disk);
+
+    if (b1 == 1){displayall(rod);}
+    if (b2 == 1){displayroadall(rod, N);}
+}
+
+void hanoi_recursive(int n, char A, char B, char C,int N, int b1 ,int b2 ,Stack rod[3]) {
 
     if (n == 1) {
-        printf("move disk 1 from %c to %c\n", A, C);
+        printf("Move disk 1 from %c to %c\n", A, C);
+        move(A, C,N, b1, b2, rod);
         return; 
     }
-    hanoi_recursive(n - 1, A, C, B);
-    printf("move disk %d from %c to %c\n", n, A, C);
+    hanoi_recursive(n - 1, A, C, B, b1, b2, N,rod);
+    printf("Move disk %d from %c to %c\n", n, A, C);
+    move(A, C,N, b1, b2, rod);
 
-    hanoi_recursive(n - 1, B, A, C);
+    hanoi_recursive(n - 1, B, A, C, b1, b2, N,rod);
 }
 
 int main() {
-    int N;
-    char x;
 
-    do{
-        printf("Enter the amount of disks: ");
-        scanf("%d",&N);
-    }while(N<=0);
+    int N, b1, b2;
+    Stack rod[3];
 
-    hanoi_recursive(N, 'A', 'B', 'C');
+    do {
+        printf("Give the number of disks: ");
+        scanf("%d", &N);
+    } while (N <= 0);
+
+    do {
+        printf("Do you want display task 1? (1 yes / 0 no): ");
+        scanf("%d", &b1);
+    } while (b1 != 1 && b1 != 0);
+
+    do {
+        printf("Do you want display task 2? (1 yes / 0 no): ");
+        scanf("%d", &b2);
+    } while (b2 != 1 && b2 != 0);
+
+    for (int r = 0; r < 3; r++)
+        rod[r] = initStack();
+
+    for (int i = N; i >= 1; i--) {
+        ij disk = {i, 0};   // i for the size of the disk and j idk i'll ask rahim 
+        push(&rod[0], disk);
+    }
+
+    if (b1 == 1){displayall(rod);}
+    if (b2 == 1){displayroadall(rod, N);}
+
+    hanoi_recursive(N, 'A', 'B', 'C', N, b1, b2, rod);
+
+    // Free all three stacks
+    for (int r = 0; r < 3; r++) {
+        while (!IsEmptyStack(rod[r])){pop(&rod[r]);}
+    }
+
     return 0;
 }
