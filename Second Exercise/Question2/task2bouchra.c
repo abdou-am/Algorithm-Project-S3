@@ -59,37 +59,50 @@ void move_left(int *i, int *j){
 
 //backtracing function to find if we're stuck and need to go back
 bool stuck(int i, int j, char (*maze)[4], Stack p, int n, int m){
-    if (TopStack(p)==1 && !down(i,j,maze,n,m) && !right(i,j,maze,n,m) && !left(i,j,maze,n,m)){
-        return false;
-    }else if(TopStack(p)==2 && !up(i,j,maze,n,m) && !right(i,j,maze,n,m) && !left(i,j,maze,n,m)){
-        return false;
-    }else if(TopStack(p)==3 && !up(i,j,maze,n,m) && !right(i,j,maze,n,m) && !down(i,j,maze,n,m)){
-        return false;
-    }else if(TopStack(p)==3 && !up(i,j,maze,n,m) && !left(i,j,maze,n,m) && !down(i,j,maze,n,m)){
-        return false;
-    }else 
+    if (TopStack(p)==1 && !up(i,j,maze,n,m) && !right(i,j,maze,n,m) && !left(i,j,maze,n,m))
         return true;
+    if(TopStack(p)==2 && !down(i,j,maze,n,m) && !right(i,j,maze,n,m) && !left(i,j,maze,n,m))
+        return true;
+    if(TopStack(p)==3 && !up(i,j,maze,n,m) && !left(i,j,maze,n,m) && !down(i,j,maze,n,m))
+        return true;
+    if(TopStack(p)==3 && !up(i,j,maze,n,m) && !right(i,j,maze,n,m) && !down(i,j,maze,n,m))
+        return true;
+    
+        return false;
 }
 
 //now if we're stuck we need to get out like this
-void escape(int *i, int *j, char (*maze)[4], Stack *p){
-    
-    int x;
+void escape(int *i, int *j, char (*maze)[4], Stack *p, int n, int m){
     if (TopStack(*p)==1){
-        (*i)++;
-        maze[*i][*j]='0';
-    
+
+        while (stuck(*i,*j,maze,*p,n,m))
+        {
+            maze[*i][*j]='*';
+            (*i)++;
+            maze[*i][*j]='0';
+        }
+        
+        
     }else if(TopStack(*p)==2){
-        (*i)--;
-        maze[*i][*j]='0';
+        while (stuck(*i,*j,maze,*p,n,m)){
+            maze[*i][*j]='*';
+            (*i)--;
+            maze[*i][*j]='0';
+        }
         
     }else if(TopStack(*p)==3){
-        (*j)++;
-        maze[*i][*j]='0';
+        while (stuck(*i,*j,maze,*p,n,m)){
+            maze[*i][*j]='*';
+            (*j)++;
+            maze[*i][*j]='0';
+        }
         
     }else if(TopStack(*p)==3){
-        (*j)--;
-        maze[*i][*j]='0';
+        while (stuck(*i,*j,maze,*p,n,m)){
+            maze[*i][*j]='*';
+            (*j)--;
+            maze[*i][*j]='0';
+        }
         
     }
 }
@@ -136,7 +149,7 @@ bool find_path(int n, int m, char (*maze)[4], int i, int j){
 
         if(prv='E')
             return true;
-        escape(&i,&j,maze,&p);
+        escape(&i,&j,maze,&p,n,m);
     }
     
     return false;
@@ -149,7 +162,7 @@ int main(){
     char maze[4][4] = {
         {'S','0','1','1'},
         {'1','0','1','0'},
-        {'0','0','0','0'},
+        {'0','1','1','0'},
         {'1','1','1','E'}
         
     };
