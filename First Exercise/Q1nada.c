@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include "StackList.c"
+#include <time.h>
 
 void printdisks(Stack s) {
     if (IsEmptyStack(s)){return;}
@@ -67,6 +68,7 @@ int main() {
 
     int N, b1, b2;
     Stack rod[3];
+    clock_t start ,end ;
 
     do {
         printf("Give the number of disks: ");
@@ -90,11 +92,14 @@ int main() {
         push(&rod[0], i);
     }
 
+    start=clock() ;
     if (b1 == 1){displayall(rod);}
     if (b2 == 1){displayroadall(rod, N);}
 
     hanoi_recursive(N, 'A', 'B', 'C', N, b1, b2, rod);
-
+    end=clock() ;
+    double time_of_execution =(double)(end-start)/CLOCKS_PER_SEC ;
+    printf("the time of exection is = %.15f s.\n",time_of_execution) ;
     // Free all three stacks
     for (int r = 0; r < 3; r++) {
         while (!IsEmptyStack(rod[r])){pop(&rod[r]);}
