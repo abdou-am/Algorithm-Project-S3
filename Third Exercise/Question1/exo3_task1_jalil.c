@@ -91,14 +91,32 @@ void treat() {
 }
 
 void simulation() {
-    int i, j, k;
-    char name[20];
+    int i, j, k, x, d, lenN;
+    char name[20], tmp[10];
     srand(1);
     for (i = 1; i <= 8; i++) {
         printf("--- round %d ---\n", i);
         k = rand() % 3 + 1;
         for (j = 0; j < k; j++) {
-            sprintf(name, "pat%d", nid);
+            name[0] = 'p';
+            name[1] = 'a';
+            name[2] = 't';
+            x = nid;
+            d = 0;
+            if (x == 0) {
+                tmp[d++] = '0';
+            } else {
+                while (x > 0) {
+                    tmp[d++] = '0' + (x % 10);
+                    x = x / 10;
+                }
+            }
+            lenN = 3;
+            while (d > 0) {
+                d--;
+                name[lenN++] = tmp[d];
+            }
+            name[lenN] = '\0';
             add(name, rand() % 3 + 1);
         }
         treat();

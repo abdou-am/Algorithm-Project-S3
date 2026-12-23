@@ -55,7 +55,7 @@ void moveOdd(Stack SA, Stack SB, Stack SC){
         printf("move disk %d from C to B\n",poppedValue);
         return;
     }
-    if (canMove(SB;SA)){
+    if (canMove(SB,SA)){
         poppedValue = pop(&(*SB));
         push(&(*SA),poppedValue);
         printf("move disk %d from B to A\n",poppedValue);
