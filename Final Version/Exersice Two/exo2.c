@@ -16,6 +16,8 @@ void fillMaze(int n, int m, char ***path) {
             scanf(" %c", &(*path)[i][j]);
         }
     }
+    (*path)[0][0]='S';
+    (*path)[n-1][m-1]='E';
 }
 //copying the maze for second use
 char **copyMaze(int n, int m, char **path) {
@@ -117,21 +119,26 @@ bool find_path_it(char **mat, int n, int m)
 void print_path(int n, int m, char **path) {
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < m; j++) {
-            printf("%c ", path[i][j]);
+            if (i==0 && j==0)
+            {
+                printf("%c ", 'S');
+            }else
+                printf("%c ", path[i][j]);
         }
         printf("\n");
     }
 }
 
 int main(){
-    int choice,y=1;
+    int choice;
+    bool y=true;
     int played = 0; 
     int n,m,s;
 
     while(y){
         do{
             printf("\n================================\n");
-            if (!played){
+            if (played==0){
                 printf("           MAZE ESCAPE\n");
                 printf("================================\n");
                 printf("1. Solve a maze\n");
@@ -158,7 +165,7 @@ int main(){
             fillMaze(n, m, &path);
             char **path2 = copyMaze(n, m, path);
             
-            printf("========== recursive solution ===========");
+            printf("\n========== recursive solution ===========\n");
             if (find_path_rec(n, m, path, 0, 0)) {
                 printf("\n>>ESCAPE SUCCESSFUL! A WAY OUT HAS BEEN FOUND! <<\n");
             }
@@ -166,7 +173,7 @@ int main(){
                 printf("\n>> GAME OVER! NO ESCAPE ROUTE DISCOVERED! <<\n");
             }
             
-            printf("========== iterative solution ===========");
+            printf("\n========== iterative solution ===========\n");
             if (find_path_it(path2, n, m)) {
                 printf("\n>> ESCAPE SUCCESSFUL! A WAY OUT HAS BEEN FOUND! <<\n");
             }
@@ -179,8 +186,9 @@ int main(){
                 free(path[i]);
             }
             free(path);
+            played=1;
         }else{
-            y=0;        
+            y=false;        
         }
     }
     printf("Thank you for playing maze escape!\n");
