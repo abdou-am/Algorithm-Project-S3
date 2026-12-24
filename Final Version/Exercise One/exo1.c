@@ -244,11 +244,11 @@ double measureTime(int useRec, Stack rod[3]){
 int main()
 {
     int max = 11;
-    int choice;
+    int choice,y=1;
     int played = 0;   // 0 = first menu, 1 = "again" menu
     Stack rod[3];
 
-    while (1){
+    while (y){
 
         //menu
         do{
@@ -269,7 +269,7 @@ int main()
         } while (choice != 1 && choice != 2);
 
         if (choice == 2){
-            return 0;
+            y=2
         }
 
         //questions
