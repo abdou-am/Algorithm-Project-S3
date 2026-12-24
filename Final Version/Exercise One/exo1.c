@@ -241,8 +241,7 @@ double measureTime(int useRec, Stack rod[3]){
 
 /*             main               */
 
-int main(void)
-{
+int main(){
     int max = 11;
     int choice;
     int played = 0;   // 0 = first menu, 1 = "again" menu
