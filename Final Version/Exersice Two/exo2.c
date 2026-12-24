@@ -4,7 +4,7 @@
 #include <time.h>
 #include "bibforexo2.c"
 
-#define REP 1000
+#define REP 100000
 
 //maze filling function
 void fillMaze(int n, int m, char ***path) {
@@ -36,6 +36,11 @@ char **copyMaze(int n, int m, char **path) {
     return copy;
 }
 
+void freemaze(int n, char **maze) {
+    for (int i = 0; i < n; i++) free(maze[i]);
+    free(maze);
+}
+
 /*-----------------------------------------task one------------------------------------------------*/
 
 //task 1 recursive solution
@@ -46,7 +51,7 @@ bool find_path_rec(int n, int m, char **path, int i, int j) {
     if (path[i][j] == 'E') {
         return true;
     }
-    char old = path[i][j];// Store the original value before marking it
+    
     path[i][j] = '*';
     if (find_path_rec(n, m, path, i + 1, j)) {
         path[i][j] = 'v';
@@ -64,7 +69,7 @@ bool find_path_rec(int n, int m, char **path, int i, int j) {
         path[i][j] = '<';
         return true;
     }
-    path[i][j] = old;
+    
     return false;
 }
 
@@ -85,8 +90,8 @@ void turnoff(ij x, char **mat)//function to mark cells as visited
 
 bool turn(ij x, char **mat, char direction, int n, int m)//function to take a move
 {
-    if (direction == 'U') { mat[x.i][x.j]='^'; return can_visit(x.i - 1, x.j, mat, n, m);}
     if (direction == 'D') { mat[x.i][x.j]='v'; return can_visit(x.i + 1, x.j, mat, n, m);}
+    if (direction == 'U') { mat[x.i][x.j]='^'; return can_visit(x.i - 1, x.j, mat, n, m);}
     if (direction == 'R') { mat[x.i][x.j]='>'; return can_visit(x.i, x.j + 1, mat, n, m);}
     if (direction == 'L') { mat[x.i][x.j]='<'; return can_visit(x.i, x.j - 1, mat, n, m);}
     
@@ -106,17 +111,22 @@ bool find_path_it(char **mat, int n, int m)
         turnoff(cur, mat);
         y = cur;
 
-        if (turn(cur, mat, 'R', n, m))      y.j++;
-        else if (turn(cur, mat, 'L', n, m)) y.j--;
+        if (turn(cur, mat, 'D', n, m))      y.i++;
         else if (turn(cur, mat, 'U', n, m)) y.i--;
-        else if (turn(cur, mat, 'D', n, m)) y.i++;
+        else if (turn(cur, mat, 'R', n, m)) y.j++;
+        else if (turn(cur, mat, 'L', n, m)) y.j--;
         else {
+            mat[cur.i][cur.j] = '*';
             pop(&path);
             continue;//go to next iteration
         }
         push(&path, y);
     }
-    return !IsEmptyStack(path);
+
+    bool found = !IsEmptyStack(path);
+       /* 1. record the result */
+    while (!IsEmptyStack(path))  pop(&path);  /* 2. clean up for time calculation*/
+    return found;
 }
 
 
@@ -138,12 +148,36 @@ void print_path(int n, int m, char **path) {
 
 /*-----------------------------------------task four------------------------------------------------*/
 
+void resetMaze(int n, int m, char **path, char **path2) {
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < m; j++)
+            path[i][j] = path2[i][j];
+}
+
+
+double measureTime(int useRec, int n, int m, char **path, char **cpath)
+{
+    clock_t start, end;
+    start = clock();
+
+    for (int r = 0; r < REP; r++)
+    {
+        resetMaze(n,m,path,cpath);   /* every run starts from the same maze */
+        if (useRec)
+            find_path_rec(n,m,path,0,0);
+        else
+            find_path_it(path,n,m);
+    }
+
+    end = clock();
+    return (double)(end - start) / CLOCKS_PER_SEC;
+}
 
 int main(){
     int choice;
     bool y=true;
     int played = 0; 
-    int n,m,s;
+    int n,m;
 
     while(y){
         do{
@@ -173,7 +207,7 @@ int main(){
             }while(m<=1) ;
             char **path;
             fillMaze(n, m, &path);
-            char **path2 = copyMaze(n, m, path);
+            char **cpath = copyMaze(n, m, path);
             
             printf("\n========== recursive solution ===========\n");
             if (find_path_rec(n, m, path, 0, 0)) {
@@ -182,20 +216,30 @@ int main(){
             else {
                 printf("\n>> GAME OVER! NO ESCAPE ROUTE DISCOVERED! <<\n");
             }
-            
+
+            resetMaze(n,m,path,cpath);
+
             printf("\n========== iterative solution ===========\n");
-            if (find_path_it(path2, n, m)) {
+            if (find_path_it(path, n, m)) {
                 printf("\n>> ESCAPE SUCCESSFUL! A WAY OUT HAS BEEN FOUND! <<\n");
+                printf("\nhere's the way out:\n");
+                print_path(n, m, path);
             }
             else {
                 printf("\n>> GAME OVER! NO ESCAPE ROUTE DISCOVERED! <<\n");
             }
-            printf("here's the way out:\n");
-            print_path(n, m, path);
-            for (int i = 0; i < n; i++) {
-                free(path[i]);
-            }
-            free(path);
+            
+
+            double rec = measureTime(1, n, m, path, cpath);
+            double it  = measureTime(0, n, m, path, cpath);
+            
+            printf("\n===== Execution time ( %d runs each) ====\n", REP);
+            printf("Recursive: %f seconds\n", rec);
+            printf("Iterative: %f seconds\n", it);
+
+            freemaze(n,path);
+            freemaze(n,cpath);
+
             played=1;
         }else{
             y=false;        
