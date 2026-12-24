@@ -223,7 +223,12 @@ double measureTime(int useRec, Stack rod[3]){
     start = clock(); 
 
     for (int i = 0; i < REP; i++)
-    {
+    {   
+        if (i % 100 == 0 && (clock() - start) / CLOCKS_PER_SEC >= 600) 
+        {
+            printf("Execution time exceeded 10 minutes. Terminating process.\n");
+            exit(1);
+        }
         resetRods(rod); //to every run starts from the same position
         if (useRec){
             hanoi_recursive(N, 'A', 'B', 'C', rod);

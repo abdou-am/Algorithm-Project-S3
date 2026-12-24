@@ -161,8 +161,12 @@ double measureTime(int useRec, int n, int m, char **path, char **cpath)
     start = clock();
 
     for (int r = 0; r < REP; r++)
-    {
-        resetMaze(n,m,path,cpath);
+    {   if (r % 1000 == 0 && (clock() - start) / CLOCKS_PER_SEC >= 600) 
+        {
+            printf("Execution time exceeded 10 minutes. Terminating process.\n");
+            exit(1);
+        }
+        resetMaze(n,m,path,cpath); 
         if (useRec)
             find_path_rec(n,m,path,0,0);
         else

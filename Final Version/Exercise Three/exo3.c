@@ -4,6 +4,14 @@
 #include <time.h>
 #include "StaQueList.c"
 
+//function to limit excution time
+void checkTime(void) {
+    if (totalTime / CLOCKS_PER_SEC >= 600) {
+        printf("Execution time exceeded 10 minutes. Terminating process.\n");
+        exit(1);
+    }
+}
+
 /*
 func treat add display from 16 to 92
 ligne 94 declatation of total time
@@ -159,6 +167,7 @@ void recFunc(Queue *q, int done, int pN){ // first call done=0 in the main so wh
     }
         done = 1; // so we stop the rec callind
     }
+    checkTime();
     recFunc(q, done, pN);
     
 }
@@ -220,12 +229,16 @@ void iterFunc(Queue *pq, int pN){ // same concept of the recersive
             end = clock();
             totalTime =totalTime+(end - start) ;
         }
-    } while (choice != 4);
-    if (choice ==4){
-        while (!isEmptyQueue(*pq)){
-            treatPatient(pq);
+        checkTime();
+    } 
+    while (choice != 4);
+        if (choice ==4)
+        {
+            while (!isEmptyQueue(*pq))
+            {
+                treatPatient(pq);
+            }
         }
-    }
 }
 
 // the mainnnnnn finaly!!!!!!!!!!!!
