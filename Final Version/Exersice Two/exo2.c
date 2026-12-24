@@ -124,8 +124,7 @@ bool find_path_it(char **mat, int n, int m)
     }
 
     bool found = !IsEmptyStack(path);
-       /* 1. record the result */
-    while (!IsEmptyStack(path))  pop(&path);  /* 2. clean up for time calculation*/
+    while (!IsEmptyStack(path))  pop(&path);  //clean up for time calculation
     return found;
 }
 
@@ -148,7 +147,8 @@ void print_path(int n, int m, char **path) {
 
 /*-----------------------------------------task four------------------------------------------------*/
 
-void resetMaze(int n, int m, char **path, char **path2) {
+void resetMaze(int n, int m, char **path, char **path2) //function to reset the values of the maze
+{ 
     for (int i = 0; i < n; i++)
         for (int j = 0; j < m; j++)
             path[i][j] = path2[i][j];
@@ -162,7 +162,7 @@ double measureTime(int useRec, int n, int m, char **path, char **cpath)
 
     for (int r = 0; r < REP; r++)
     {
-        resetMaze(n,m,path,cpath);   /* every run starts from the same maze */
+        resetMaze(n,m,path,cpath);
         if (useRec)
             find_path_rec(n,m,path,0,0);
         else
