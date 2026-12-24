@@ -275,23 +275,17 @@ int main()
         //questions
         do{
             printf("Do you want to display Task 1? (1 = Yes, 0 = No): ");
-            b1 = -1;
-            if (scanf("%d", &b1) == EOF){ return 0; }
-            scanf("%*[^\n]");
+            scanf("%d", &b1);
         } while (b1 != 1 && b1 != 0);
 
         do{
             printf("Do you want to display Task 2? (1 = Yes, 0 = No): ");
-            b2 = -1;
-            if (scanf("%d", &b2) == EOF){ return 0; }
-            scanf("%*[^\n]");
+            scanf("%d", &b2);
         } while (b2 != 1 && b2 != 0);
 
         do{
             printf("Give the number of disks (1 to %d): ", max);
-            N = 0;
-            if (scanf("%d", &N) == EOF){ return 0; }
-            scanf("%*[^\n]");
+            scanf("%d", &N);
         } while (N <= 0 || N > max);
 
         //new game
