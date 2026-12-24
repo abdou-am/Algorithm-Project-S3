@@ -1,8 +1,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
-#include "bibfortask22(rahim).c"
+#include <time.h>
+#include "bibforexo2.c"
 
+#define REP 1000
 
 //maze filling function
 void fillMaze(int n, int m, char ***path) {
@@ -14,6 +16,18 @@ void fillMaze(int n, int m, char ***path) {
             scanf(" %c", &(*path)[i][j]);
         }
     }
+    (*path)[0][0]='S';
+    (*path)[n-1][m-1]='E';
+}
+//copying the maze for second use
+char **copyMaze(int n, int m, char **path) {
+    char **copy = malloc(n * sizeof(char *));
+    for (int i = 0; i < n; i++) {
+        copy[i] = malloc(m * sizeof(char));
+        for (int j = 0; j < m; j++)
+            copy[i][j] = path[i][j];
+    }
+    return copy;
 }
 
 /*-----------------------------------------task one------------------------------------------------*/
@@ -105,49 +119,78 @@ bool find_path_it(char **mat, int n, int m)
 void print_path(int n, int m, char **path) {
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < m; j++) {
-            printf("%c ", path[i][j]);
+            if (i==0 && j==0)
+            {
+                printf("%c ", 'S');
+            }else
+                printf("%c ", path[i][j]);
         }
         printf("\n");
     }
 }
 
 int main(){
+    int choice;
+    bool y=true;
+    int played = 0; 
     int n,m,s;
 
-    do{
-        printf("Enter the number of rows: ");
-        scanf("%d",&n);
-    }while(n<=1) ;
-    
-    do{
-        printf("Enter the number of columns: ");
-        scanf("%d",&m);
-    }while(m<=1) ;
-    
-    
-    char **path;
-    fillMaze(n, m, &path);
-    
-    printf("========== recursive solution ===========");
-    if (find_path_rec(n, m, path, 0, 0)) {
-        printf("\n>> ESCAPE SUCCESSFUL! A WAY OUT HAS BEEN FOUND! <<\n");
-    }
-    else {
-        printf("\n>> GAME OVER! NO ESCAPE ROUTE DISCOVERED! <<\n");
-    }
+    while(y){
+        do{
+            printf("\n================================\n");
+            if (played==0){
+                printf("           MAZE ESCAPE\n");
+                printf("================================\n");
+                printf("1. Solve a maze\n");
+            } else {
+                printf("1. Solve another maze\n");
+            }
+            printf("2. Quit the game\n\n");
+            printf("Enter your choice: ");
+            scanf("%d", &choice);
+        } while (choice != 1 && choice != 2);
 
-    printf("========== iterative solution ===========");
-    if (find_path_it(path, n, m)) {
-        printf("\n>> ESCAPE SUCCESSFUL! A WAY OUT HAS BEEN FOUND! <<\n");
+        if(choice ==1)
+        {
+            do{
+                printf("Enter the number of rows: ");
+                scanf("%d",&n);
+            }while(n<=1) ;
+            
+            do{
+                printf("Enter the number of columns: ");
+                scanf("%d",&m);
+            }while(m<=1) ;
+            char **path;
+            fillMaze(n, m, &path);
+            char **path2 = copyMaze(n, m, path);
+            
+            printf("\n========== recursive solution ===========\n");
+            if (find_path_rec(n, m, path, 0, 0)) {
+                printf("\n>>ESCAPE SUCCESSFUL! A WAY OUT HAS BEEN FOUND! <<\n");
+            }
+            else {
+                printf("\n>> GAME OVER! NO ESCAPE ROUTE DISCOVERED! <<\n");
+            }
+            
+            printf("\n========== iterative solution ===========\n");
+            if (find_path_it(path2, n, m)) {
+                printf("\n>> ESCAPE SUCCESSFUL! A WAY OUT HAS BEEN FOUND! <<\n");
+            }
+            else {
+                printf("\n>> GAME OVER! NO ESCAPE ROUTE DISCOVERED! <<\n");
+            }
+            printf("here's the way out:\n");
+            print_path(n, m, path);
+            for (int i = 0; i < n; i++) {
+                free(path[i]);
+            }
+            free(path);
+            played=1;
+        }else{
+            y=false;        
+        }
     }
-    else {
-        printf("\n>> GAME OVER! NO ESCAPE ROUTE DISCOVERED! <<\n");
-    }
-    
-    print_path(n, m, path);
-    for (int i = 0; i < n; i++) {
-        free(path[i]);
-    }
-    free(path);
+    printf("Thank you for playing maze escape!\n");
     return 0;
 }
