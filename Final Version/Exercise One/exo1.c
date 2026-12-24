@@ -241,8 +241,12 @@ double measureTime(int useRec, Stack rod[3]){
 
 /*             main               */
 
+<<<<<<< HEAD
 int main()
 {
+=======
+int main(){
+>>>>>>> 47c3d7bcc2e35fb3cffdbdfec099b15f77f32ae9
     int max = 11;
     int choice;
     int played = 0;   // 0 = first menu, 1 = "again" menu
@@ -263,9 +267,7 @@ int main()
             printf("2. Quit the game\n\n");
             printf("Enter your choice: ");
 
-            choice = 0;
-            if (scanf("%d", &choice) == EOF){ return 0; }
-            scanf("%*[^\n]");   // throw away the rest of the line
+            scanf("%d", &choice);
         } while (choice != 1 && choice != 2);
 
         if (choice == 2){
@@ -275,23 +277,18 @@ int main()
         //questions
         do{
             printf("Do you want to display Task 1? (1 = Yes, 0 = No): ");
-            b1 = -1;
-            if (scanf("%d", &b1) == EOF){ return 0; }
-            scanf("%*[^\n]");
+            scanf("%d", &b1);
         } while (b1 != 1 && b1 != 0);
 
         do{
             printf("Do you want to display Task 2? (1 = Yes, 0 = No): ");
-            b2 = -1;
-            if (scanf("%d", &b2) == EOF){ return 0; }
-            scanf("%*[^\n]");
+            scanf("%d", &b2);
         } while (b2 != 1 && b2 != 0);
 
         do{
             printf("Give the number of disks (1 to %d): ", max);
-            N = 0;
-            if (scanf("%d", &N) == EOF){ return 0; }
-            scanf("%*[^\n]");
+            scanf("%d", &N);
+            scanf("\n");
         } while (N <= 0 || N > max);
 
         //new game
