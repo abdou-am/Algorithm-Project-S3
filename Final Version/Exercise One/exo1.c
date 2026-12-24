@@ -241,7 +241,7 @@ double measureTime(int useRec, Stack rod[3]){
 
 /*             main               */
 
-int main(void)
+int main()
 {
     int max = 11;
     int choice;
@@ -269,7 +269,7 @@ int main(void)
         } while (choice != 1 && choice != 2);
 
         if (choice == 2){
-            return;
+            return 0;
         }
 
         //questions
