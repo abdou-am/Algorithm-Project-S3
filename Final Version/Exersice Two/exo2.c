@@ -85,10 +85,11 @@ void turnoff(ij x, char **mat)//function to mark cells as visited
 
 bool turn(ij x, char **mat, char direction, int n, int m)//function to take a move
 {
-    if (direction == 'R') { mat[x.i][x.j]='>'; return can_visit(x.i, x.j + 1, mat, n, m);}
-    if (direction == 'L') { mat[x.i][x.j]='<'; return can_visit(x.i, x.j - 1, mat, n, m);}
     if (direction == 'U') { mat[x.i][x.j]='^'; return can_visit(x.i - 1, x.j, mat, n, m);}
     if (direction == 'D') { mat[x.i][x.j]='v'; return can_visit(x.i + 1, x.j, mat, n, m);}
+    if (direction == 'R') { mat[x.i][x.j]='>'; return can_visit(x.i, x.j + 1, mat, n, m);}
+    if (direction == 'L') { mat[x.i][x.j]='<'; return can_visit(x.i, x.j - 1, mat, n, m);}
+    
     return false;
 }
 
@@ -135,6 +136,9 @@ void print_path(int n, int m, char **path) {
     }
 }
 
+/*-----------------------------------------task four------------------------------------------------*/
+
+
 int main(){
     int choice;
     bool y=true;
@@ -145,7 +149,7 @@ int main(){
         do{
             printf("\n================================\n");
             if (played==0){
-                printf("           MAZE ESCAPE\n");
+                printf("           <<MAZE ESCAPE>>\n");
                 printf("================================\n");
                 printf("1. Solve a maze\n");
             } else {
