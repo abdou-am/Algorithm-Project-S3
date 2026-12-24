@@ -15,6 +15,10 @@ void fillMaze(int n, int m, char ***path) {
         for (int j = 0; j < m; j++) {
             do{
                 scanf(" %c", &(*path)[i][j]);
+                if((*path)[i][j]!='1'&&(*path)[i][j]!='0')
+                {
+                    printf("wrong value in the column %i try again: \n",j+1);
+                }
             }while((*path)[i][j]!='1'&&(*path)[i][j]!='0');
         }
     }
