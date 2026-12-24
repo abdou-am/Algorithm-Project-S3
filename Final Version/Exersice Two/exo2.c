@@ -13,7 +13,9 @@ void fillMaze(int n, int m, char ***path) {
         (*path)[i] = malloc(m * sizeof(char));
         printf("Enter the values for row %d:\n", i+1);
         for (int j = 0; j < m; j++) {
-            scanf(" %c", &(*path)[i][j]);
+            do{
+                scanf(" %c", &(*path)[i][j]);
+            }while((*path)[i][j]!='1'&&(*path)[i][j]!='0');
         }
     }
     (*path)[0][0]='S';
