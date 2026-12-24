@@ -262,63 +262,62 @@ int main()
             }
             printf("2. Quit the game\n\n");
             printf("Enter your choice: ");
-
-            choice = 0;
-            if (scanf("%d", &choice) == EOF){ return 0; }
-            scanf("%*[^\n]");   // throw away the rest of the line
+            scanf("%d", &choice);
         } while (choice != 1 && choice != 2);
 
-        if (choice == 2){
-            y=2;
+        if (choice ==1){
+           //questions
+            do{
+                printf("Do you want to display Task 1? (1 = Yes, 0 = No): ");
+                scanf("%d", &b1);
+            } while (b1 != 1 && b1 != 0);
+
+            do{
+                printf("Do you want to display Task 2? (1 = Yes, 0 = No): ");
+                scanf("%d", &b2);
+            } while (b2 != 1 && b2 != 0);
+
+            do{
+                printf("Give the number of disks (1 to %d): ", max);
+                scanf("%d", &N);
+            } while (N <= 0 || N > max);
+
+            //new game
+            a1 = 1;
+            for (int r = 0; r < 3; r++){ rod[r] = initStack(); } // A=0 ,B=1 ,C=2
+
+            printf("\n===== Recursive Solution =====\n");
+            resetRods(rod);
+            if (b1 == 1){ displayall(rod); }
+            if (b2 == 1){ displayroadall(rod); }
+            hanoi_recursive(N, 'A', 'B', 'C', rod);
+            printf("Total moves: %ld\n", a2);
+
+            printf("\n===== Iterative Solution =====\n");
+            resetRods(rod);
+            if (b1 == 1){ displayall(rod); }
+            if (b2 == 1){ displayroadall(rod); }
+            hanoi_iterative(rod);
+            printf("Total moves: %ld\n", a2);
+
+            // no displays while timing
+            b1 = 0;
+            b2 = 0;
+
+            double timeRec = measureTime(1, rod);
+            double timeIte = measureTime(0, rod);
+
+            printf("\n===== Execution time (%d disks, %d runs each) ====\n", N, REP);
+            printf("Recursive: %f seconds\n", timeRec);
+            printf("Iterative: %f seconds\n", timeIte);
+
+            emptyRods(rod);
+            played = 1;
         }
-
-        //questions
-        do{
-            printf("Do you want to display Task 1? (1 = Yes, 0 = No): ");
-            scanf("%d", &b1);
-        } while (b1 != 1 && b1 != 0);
-
-        do{
-            printf("Do you want to display Task 2? (1 = Yes, 0 = No): ");
-            scanf("%d", &b2);
-        } while (b2 != 1 && b2 != 0);
-
-        do{
-            printf("Give the number of disks (1 to %d): ", max);
-            scanf("%d", &N);
-        } while (N <= 0 || N > max);
-
-        //new game
-        a1 = 1;
-        for (int r = 0; r < 3; r++){ rod[r] = initStack(); } // A=0 ,B=1 ,C=2
-
-        printf("\n===== Recursive Solution =====\n");
-        resetRods(rod);
-        if (b1 == 1){ displayall(rod); }
-        if (b2 == 1){ displayroadall(rod); }
-        hanoi_recursive(N, 'A', 'B', 'C', rod);
-        printf("Total moves: %ld\n", a2);
-
-        printf("\n===== Iterative Solution =====\n");
-        resetRods(rod);
-        if (b1 == 1){ displayall(rod); }
-        if (b2 == 1){ displayroadall(rod); }
-        hanoi_iterative(rod);
-        printf("Total moves: %ld\n", a2);
-
-        // no displays while timing
-        b1 = 0;
-        b2 = 0;
-
-        double timeRec = measureTime(1, rod);
-        double timeIte = measureTime(0, rod);
-
-        printf("\n===== Execution time (%d disks, %d runs each) ====\n", N, REP);
-        printf("Recursive: %f seconds\n", timeRec);
-        printf("Iterative: %f seconds\n", timeIte);
-
-        emptyRods(rod);
-        played = 1;
+        else{
+            y=0;
+        }
+        
     }
 
     printf("Thank you for playing Tower of Hanoi!\n");
