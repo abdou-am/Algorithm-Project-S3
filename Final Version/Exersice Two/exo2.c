@@ -1,1 +1,153 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
+#include "bibfortask22(rahim).c"
 
+
+//maze filling function
+void fillMaze(int n, int m, char ***path) {
+    *path = malloc(n * sizeof(char *));
+    for (int i = 0; i < n; i++) {
+        (*path)[i] = malloc(m * sizeof(char));
+        printf("Enter the values for row %d:\n", i+1);
+        for (int j = 0; j < m; j++) {
+            scanf(" %c", &(*path)[i][j]);
+        }
+    }
+}
+
+/*-----------------------------------------task one------------------------------------------------*/
+
+//task 1 recursive solution
+bool find_path_rec(int n, int m, char **path, int i, int j) {
+    if (i < 0 || i >= n || j < 0 || j >= m ||path[i][j] == '1' || path[i][j] == '*') {
+        return false;
+    }
+    if (path[i][j] == 'E') {
+        return true;
+    }
+    char old = path[i][j];// Store the original value before marking it
+    path[i][j] = '*';
+    if (find_path_rec(n, m, path, i + 1, j)) {
+        path[i][j] = 'v';
+        return true;
+    }
+    if (find_path_rec(n, m, path, i - 1, j)) {
+        path[i][j] = '^';
+        return true;
+    }
+    if (find_path_rec(n, m, path, i, j + 1)) {
+        path[i][j] = '>';
+        return true;
+    }
+    if (find_path_rec(n, m, path, i, j - 1)) {
+        path[i][j] = '<';
+        return true;
+    }
+    path[i][j] = old;
+    return false;
+}
+
+/*-----------------------------------------task two------------------------------------------------*/
+
+bool can_visit(int i, int j, char **mat, int n, int m)//check if u can move to the cell
+{
+    if (i < 0 || i >= n || j < 0 || j >= m || mat[i][j] == '*')
+        return false;
+    return mat[i][j] == '0' || mat[i][j] == 'E';
+}
+
+void turnoff(ij x, char **mat)//function to mark cells as visited
+{
+    if (mat[x.i][x.j] == '0' || mat[x.i][x.j] == 'S')
+        mat[x.i][x.j] = '*'; 
+}
+
+bool turn(ij x, char **mat, char direction, int n, int m)//function to take a move
+{
+    if (direction == 'R') { mat[x.i][x.j]='>'; return can_visit(x.i, x.j + 1, mat, n, m);}
+    if (direction == 'L') { mat[x.i][x.j]='<'; return can_visit(x.i, x.j - 1, mat, n, m);}
+    if (direction == 'U') { mat[x.i][x.j]='^'; return can_visit(x.i - 1, x.j, mat, n, m);}
+    if (direction == 'D') { mat[x.i][x.j]='v'; return can_visit(x.i + 1, x.j, mat, n, m);}
+    return false;
+}
+
+// iterative solution
+bool find_path_it(char **mat, int n, int m)
+{
+    ij first = {0, 0}, y;
+    Stack path = initStack();
+
+    push(&path, first);
+    while (!IsEmptyStack(path) && mat[TopStack(path).i][TopStack(path).j] != 'E')
+    {
+        ij cur = TopStack(path);
+        turnoff(cur, mat);
+        y = cur;
+
+        if (turn(cur, mat, 'R', n, m))      y.j++;
+        else if (turn(cur, mat, 'L', n, m)) y.j--;
+        else if (turn(cur, mat, 'U', n, m)) y.i--;
+        else if (turn(cur, mat, 'D', n, m)) y.i++;
+        else {
+            pop(&path);
+            continue;//go to next iteration
+        }
+        push(&path, y);
+    }
+    return !IsEmptyStack(path);
+}
+
+
+/*-----------------------------------------task three------------------------------------------------*/
+
+//task 3 function to print the path(with recursive solution)
+void print_path(int n, int m, char **path) {
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+            printf("%c ", path[i][j]);
+        }
+        printf("\n");
+    }
+}
+
+int main(){
+    int n,m,s;
+
+    do{
+        printf("Enter the number of rows: ");
+        scanf("%d",&n);
+    }while(n<=1) ;
+    
+    do{
+        printf("Enter the number of columns: ");
+        scanf("%d",&m);
+    }while(m<=1) ;
+    
+    
+    char **path;
+    fillMaze(n, m, &path);
+    
+    printf("========== recursive solution ===========");
+    if (find_path_rec(n, m, path, 0, 0)) {
+        printf("\n>> ESCAPE SUCCESSFUL! A WAY OUT HAS BEEN FOUND! <<\n");
+    }
+    else {
+        printf("\n>> GAME OVER! NO ESCAPE ROUTE DISCOVERED! <<\n");
+    }
+
+    printf("========== iterative solution ===========");
+    if (find_path_it(path, n, m)) {
+        printf("\n>> ESCAPE SUCCESSFUL! A WAY OUT HAS BEEN FOUND! <<\n");
+    }
+    else {
+        printf("\n>> GAME OVER! NO ESCAPE ROUTE DISCOVERED! <<\n");
+    }
+    
+    print_path(n, m, path);
+    for (int i = 0; i < n; i++) {
+        free(path[i]);
+    }
+    free(path);
+    return 0;
+}

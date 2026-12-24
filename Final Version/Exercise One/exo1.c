@@ -6,7 +6,7 @@
 /*  from 17 to 99 recursive +display task 1 and task3
     from 100 to 192 iterative +display
     from 193 to 243 time execution 
-    fram 244  int main
+    from 244  int main
 */
 
 #define REP 1000
