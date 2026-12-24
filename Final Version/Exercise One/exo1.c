@@ -263,9 +263,7 @@ int main(void)
             printf("2. Quit the game\n\n");
             printf("Enter your choice: ");
 
-            choice = 0;
-            if (scanf("%d", &choice) == EOF){ return 0; }
-            scanf("%*[^\n]");   // throw away the rest of the line
+            scanf("%d", &choice);
         } while (choice != 1 && choice != 2);
 
         if (choice == 2){
@@ -275,23 +273,18 @@ int main(void)
         //questions
         do{
             printf("Do you want to display Task 1? (1 = Yes, 0 = No): ");
-            b1 = -1;
-            if (scanf("%d", &b1) == EOF){ return 0; }
-            scanf("%*[^\n]");
+            scanf("%d", &b1);
         } while (b1 != 1 && b1 != 0);
 
         do{
             printf("Do you want to display Task 2? (1 = Yes, 0 = No): ");
-            b2 = -1;
-            if (scanf("%d", &b2) == EOF){ return 0; }
-            scanf("%*[^\n]");
+            scanf("%d", &b2);
         } while (b2 != 1 && b2 != 0);
 
         do{
             printf("Give the number of disks (1 to %d): ", max);
-            N = 0;
-            if (scanf("%d", &N) == EOF){ return 0; }
-            scanf("%*[^\n]");
+            scanf("%d", &N);
+            scanf("\n");
         } while (N <= 0 || N > max);
 
         //new game
