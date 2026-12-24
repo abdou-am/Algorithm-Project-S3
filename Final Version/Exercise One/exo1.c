@@ -269,7 +269,7 @@ int main()
         } while (choice != 1 && choice != 2);
 
         if (choice == 2){
-            y=2
+            y=2;
         }
 
         //questions
