@@ -9,7 +9,6 @@
     from 244  int main
 */
 
-#define REP 1000
 int a1 = 1; // 1 = print , 0 = nothing (for the timing)
 long a2 = 0; /* number of moves made since the last reset */
 int N,b1,b2;
@@ -213,37 +212,6 @@ void resetRods(Stack rod[3]){
     a2 = 0;
 }
 
-//needed to solve the hanoi REP times to return time
-double measureTime(int useRec, Stack rod[3]){
-    clock_t start, end;
-    int B1,B2;
-    B1=b1;b1=0;
-    B2=b2;b2=0;
-    a1 = 0;
-    start = clock(); 
-
-    for (int i = 0; i < REP; i++)
-    {   
-        if (i % 100 == 0 && (clock() - start) / CLOCKS_PER_SEC >= 600) 
-        {
-            printf("Execution time exceeded 10 minutes. Terminating process.\n");
-            exit(1);
-        }
-        resetRods(rod); //to every run starts from the same position
-        if (useRec){
-            hanoi_recursive(N, 'A', 'B', 'C', rod);
-        }
-        else
-        {
-            hanoi_iterative( rod);
-        }
-    }
-
-    end = clock();
-    a1 = 1; b1=B1; b2=B2;
-    return (double)(end - start) / CLOCKS_PER_SEC;
-}
-
 /*             main               */
 
 int main()
@@ -252,6 +220,9 @@ int main()
     int choice,y=1;
     int played = 0;   // 0 = first menu, 1 = "again" menu
     Stack rod[3];
+    clock_t start, end;
+    double total1,total2 ;
+
 
     while (y){
 
@@ -292,30 +263,28 @@ int main()
             for (int r = 0; r < 3; r++){ rod[r] = initStack(); } // A=0 ,B=1 ,C=2
 
             printf("\n===== Recursive Solution =====\n");
+            start=clock();
             resetRods(rod);
             if (b1 == 1){ displayall(rod); }
             if (b2 == 1){ displayroadall(rod); }
             hanoi_recursive(N, 'A', 'B', 'C', rod);
+            end=clock() ;
+            total1=(double)(end-start)/CLOCKS_PER_SEC ;
             printf("Total moves: %ld\n", a2);
 
             printf("\n===== Iterative Solution =====\n");
+            start=clock() ;
             resetRods(rod);
             if (b1 == 1){ displayall(rod); }
             if (b2 == 1){ displayroadall(rod); }
             hanoi_iterative(rod);
+            end=clock() ;
+            total2=(double)(end-start)/CLOCKS_PER_SEC ;
             printf("Total moves: %ld\n", a2);
 
-            // no displays while timing
-            b1 = 0;
-            b2 = 0;
-
-            double timeRec = measureTime(1, rod);
-            double timeIte = measureTime(0, rod);
-
-            printf("\n===== Execution time (%d disks, %d runs each) ====\n", N, REP);
-            printf("Recursive: %f seconds\n", timeRec);
-            printf("Iterative: %f seconds\n", timeIte);
-
+            printf("\n===== Execution time (%d disks) ====\n", N);
+            printf("Recursive: %.15f seconds\n", total1);
+            printf("Iterative: %.15f seconds\n", total2);
             emptyRods(rod);
             played = 1;
         }
