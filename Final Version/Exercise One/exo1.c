@@ -81,8 +81,7 @@ void move(char from, char to, Stack rod[3]){
 }
 clock_t startrec ;
 double okok (clock_t startrec){
-    end=clock() ;
-    double ok=(double)(end-startrec)/CLOCKS_PER_SEC ;
+    double ok=(double)(clock()-startrec)/CLOCKS_PER_SEC ;
     return ok ;
 }
 void hanoi_recursive(int n, char A, char B, char C, Stack rod[3]){
