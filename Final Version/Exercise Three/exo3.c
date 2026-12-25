@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <time.h>
 #include "StaQueList.c"
+clock_t totalTime = 0; // so we can calculate the time in part as rahim said 
 
 //function to limit excution time
 void checkTime(void) {
@@ -98,7 +99,6 @@ void treatPatient(Queue *Q) {
     printf("===================^=======================\n");
 }
 
-clock_t totalTime = 0; // so we can calculate the time in part as rahim said 
 
 /*        recersive function       */
 void recFunc(Queue *q, int done, int pN){ // first call done=0 in the main so when the user click quit done=1 
