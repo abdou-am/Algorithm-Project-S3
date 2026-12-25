@@ -282,7 +282,7 @@ int main()
             else{
                 printf("Recursive: %.15f seconds\n", total1);
             }
-            if (total1 / CLOCKS_PER_SEC >= 600){
+            if (total2 / CLOCKS_PER_SEC >= 600){
             printf("Execution time exceeded 10 minutes'Iterative'. Terminating process.\n");
             }
             else{
