@@ -228,18 +228,9 @@ int main(){
             }
             
             printf("\n===== Execution time =====\n");
-            if (total1 / CLOCKS_PER_SEC >= 600){
-            printf("Execution time exceeded 10 minutes'Recursive'. Terminating process.\n");
-            }
-            else{
-                printf("Recursive: %.15f seconds\n", total1);
-            }
-            if (total2 / CLOCKS_PER_SEC >= 600){
-            printf("Execution time exceeded 10 minutes'Iterative'. Terminating process.\n");
-            }
-            else{
-                printf("Iterative: %.15f seconds\n", total2);
-            }
+
+            printf("Recursive: %.15f seconds\n", total1);
+            printf("Iterative: %.15f seconds\n", total2);
 
             freemaze(n,path);
             freemaze(n,cpath);
