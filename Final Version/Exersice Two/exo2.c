@@ -191,11 +191,15 @@ int main(){
             char **cpath = copyMaze(n, m, path);
             
             printf("\n========== recursive solution ===========\n");
+            int repetitions=100000 ;
             start = clock();
+            for (int i = 0; i < repetitions; i++) {
                 resetMaze(n, m, path, cpath);
                 b=find_path_rec(n, m, path, 0, 0);
+            }
             end = clock();
             double total1 = (double)(end - start) / CLOCKS_PER_SEC;
+            total1 =total1/ repetitions;
             if (b) {
                 printf("\n>>ESCAPE SUCCESSFUL! A WAY OUT HAS BEEN FOUND! <<\n");
             }
@@ -207,11 +211,13 @@ int main(){
 
             printf("\n========== iterative solution ===========\n");
             start = clock();
+            for (int i = 0; i < repetitions; i++) {
                 resetMaze(n, m, path, cpath);
                 b = find_path_it(path, n, m);
-            
+            }
             end = clock();
             double total2 = (double)(end - start) / CLOCKS_PER_SEC;
+            total2 =total2/ repetitions;
             if (b) {
                 printf("\n>> ESCAPE SUCCESSFUL! A WAY OUT HAS BEEN FOUND! <<\n");
                 printf("\nhere's the way out:\n");
@@ -221,7 +227,7 @@ int main(){
                 printf("\n>> GAME OVER! NO ESCAPE ROUTE DISCOVERED! <<\n");
             }
             
-            printf("\n===== Execution time  ====\n");
+            printf("\n===== Execution time =====\n");
             if (total1 / CLOCKS_PER_SEC >= 600){
             printf("Execution time exceeded 10 minutes'Recursive'. Terminating process.\n");
             }
