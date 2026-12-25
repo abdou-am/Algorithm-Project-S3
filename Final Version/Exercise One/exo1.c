@@ -3,14 +3,13 @@
 #include <time.h>
 #include "StackList.c"
 
-/*  from 17 to 99 recursive +display task 1 and task3
-    from 100 to 192 iterative +display
-    from 193 to 243 time execution 
-    from 244  int main
+/*  from 17 to 93 recursive +display task 1 and task3
+    from 94 to 185 iterative +display
+    from 186 to 207 restart the game
+    from 208  int main
 */
 
-int a1 = 1; // 1 = print , 0 = nothing (for the timing)
-long a2 = 0; /* number of moves made since the last reset */
+int a2 = 0; /* number of moves made since the last reset */
 int N,b1,b2;
 
 /*             recersive solution            */
@@ -80,16 +79,12 @@ void move(char from, char to, Stack rod[3]){
 void hanoi_recursive(int n, char A, char B, char C, Stack rod[3]){
 
     if (n == 1){
-        if (a1){
-            printf("Move disk 1 from %c to %c\n", A, C);
-        }
+        printf("Move disk 1 from %c to %c\n", A, C);
         move(A, C, rod);
         return;
     }
     hanoi_recursive(n - 1, A, C, B, rod);
-    if (a1){
-        printf("Move disk %d from %c to %c\n", n, A, C);
-    }
+    printf("Move disk %d from %c to %c\n", n, A, C);
     move(A, C, rod);
 
     hanoi_recursive(n - 1, B, A, C, rod);
@@ -100,9 +95,8 @@ void hanoi_recursive(int n, char A, char B, char C, Stack rod[3]){
 
 
 void moveDisk(char from, char to, Stack rod[3]){
-    if (a1){
+    
         printf("Move disk %d from %c to %c\n", TopStack(rod[from - 'A']), from, to);
-    }
     move(from, to, rod);
 }
 
@@ -189,8 +183,7 @@ void hanoi_iterative(Stack rod[3]){
     }
 }
 
-/*               time execution             */
-
+/*     replay      */
 //make it empty to every run starts from the same position
 void emptyRods(Stack rod[3]){
     for (int r = 0; r < 3; r++)
@@ -235,6 +228,7 @@ int main()
                 printf("1. Solve the Hanoi game\n");
             } else {
                 printf("1. Solve Hanoi again\n");
+                
             }
             printf("2. Quit the game\n\n");
             printf("Enter your choice: ");
@@ -259,7 +253,6 @@ int main()
             } while (N <= 0 || N > max);
 
             //new game
-            a1 = 1;
             for (int r = 0; r < 3; r++){ rod[r] = initStack(); } // A=0 ,B=1 ,C=2
 
             printf("\n===== Recursive Solution =====\n");
@@ -283,8 +276,18 @@ int main()
             printf("Total moves: %ld\n", a2);
 
             printf("\n===== Execution time (%d disks) ====\n", N);
-            printf("Recursive: %.15f seconds\n", total1);
-            printf("Iterative: %.15f seconds\n", total2);
+            if (total1 / CLOCKS_PER_SEC >= 600){
+            printf("Execution time exceeded 10 minutes'Recursive'. Terminating process.\n");
+            }
+            else{
+                printf("Recursive: %.15f seconds\n", total1);
+            }
+            if (total1 / CLOCKS_PER_SEC >= 600){
+            printf("Execution time exceeded 10 minutes'Iterative'. Terminating process.\n");
+            }
+            else{
+                printf("Iterative: %.15f seconds\n", total2);
+            }
             emptyRods(rod);
             played = 1;
         }
