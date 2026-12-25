@@ -309,8 +309,8 @@ int main()
             }
             emptyRods(rod);
             played = 1;
-            totaltimeins2=0 ;
-            totaltimeins1=0 ;
+            totaltime1=0 ;
+            totaltime2=0 ;
             totaltimeins1=0 ;
             totaltimeins2=0 ; 
         }
