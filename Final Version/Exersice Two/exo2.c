@@ -158,6 +158,7 @@ int main(){
     int played = 0; 
     int n,m;
     clock_t start,end ;
+    bool b ;
 
     while(y){
         do{
@@ -190,10 +191,15 @@ int main(){
             char **cpath = copyMaze(n, m, path);
             
             printf("\n========== recursive solution ===========\n");
-            start=clock() ;
-            bool b=find_path_rec(n, m, path, 0, 0) ;
-            end=clock() ;
-            double total1 =(double)(end-start)/CLOCKS_PER_SEC ;
+            int repetitions=100000 ;
+            start = clock();
+            for (int i = 0; i < repetitions; i++) {
+                resetMaze(n, m, path, cpath);
+                b=find_path_rec(n, m, path, 0, 0);
+            }
+            end = clock();
+            double total1 = (double)(end - start) / CLOCKS_PER_SEC;
+            total1 =total1/ repetitions;
             if (b) {
                 printf("\n>>ESCAPE SUCCESSFUL! A WAY OUT HAS BEEN FOUND! <<\n");
             }
@@ -204,10 +210,14 @@ int main(){
             resetMaze(n,m,path,cpath);
 
             printf("\n========== iterative solution ===========\n");
-            start=clock() ;
-            b=find_path_it(path, n, m) ;
-            end=clock() ;
-            double total2 =(double)(end-start)/CLOCKS_PER_SEC ;
+            start = clock();
+            for (int i = 0; i < repetitions; i++) {
+                resetMaze(n, m, path, cpath);
+                b = find_path_it(path, n, m);
+            }
+            end = clock();
+            double total2 = (double)(end - start) / CLOCKS_PER_SEC;
+            total2 =total2/ repetitions;
             if (b) {
                 printf("\n>> ESCAPE SUCCESSFUL! A WAY OUT HAS BEEN FOUND! <<\n");
                 printf("\nhere's the way out:\n");
