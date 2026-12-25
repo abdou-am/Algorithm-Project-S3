@@ -96,8 +96,8 @@ void hanoi_recursive(int n, char A, char B, char C, Stack rod[3]){
         move(A, C, rod);
         return;
     }
-    if (kter1) return;
     hanoi_recursive(n - 1, A, C, B, rod);
+    if (kter1) return;
     printf("Move disk %d from %c to %c\n", n, A, C);
     move(A, C, rod);
 
@@ -283,16 +283,15 @@ int main()
             if (b1 == 1){ displayall(rod); }
             if (b2 == 1){ displayroadall(rod); }
             hanoi_recursive(N, 'A', 'B', 'C', rod);
-            end=clock();
-            totaltimeins1=(double)((end-start)/CLOCKS_PER_SEC) ;
-            printf("Total moves: %ld\n", a2);
+            totaltimeins1 = okok(startrec);
+            printf("Total moves: %d\n", a2);
 
             printf("\n===== Iterative Solution =====\n");
             resetRods(rod);
             if (b1 == 1){ displayall(rod); }
             if (b2 == 1){ displayroadall(rod); }
             hanoi_iterative(rod);
-            printf("Total moves: %ld\n", a2);
+            printf("Total moves: %d\n", a2);
 
             printf("\n===== Execution time (%d disks) ====\n", N);
             if (kter1==true){
