@@ -3,6 +3,10 @@
 #include <time.h>
 #include "StackList.c"
 
+clock_t start,end,totaltime1=0,totaltime2=0 ;
+double totaltimeins1=0 ,totaltimeins2=0;
+bool kter1=false ,kter2=false;
+
 /*  from 17 to 93 recursive +display task 1 and task3
     from 94 to 185 iterative +display
     from 186 to 207 restart the game
@@ -75,14 +79,24 @@ void move(char from, char to, Stack rod[3]){
     if (b2 == 1){displayroadall(rod);}
         
 }
-
+clock_t startrec ;
+double okok (clock_t startrec){
+    end=clock() ;
+    double ok=(double)end-start/CLOCKS_PER_SEC ;
+    return ok ;
+}
 void hanoi_recursive(int n, char A, char B, char C, Stack rod[3]){
-
+    if(okok(startrec)>=600)
+    {
+        kter1=true ;
+        return ;
+    }
     if (n == 1){
         printf("Move disk 1 from %c to %c\n", A, C);
         move(A, C, rod);
         return;
     }
+
     hanoi_recursive(n - 1, A, C, B, rod);
     printf("Move disk %d from %c to %c\n", n, A, C);
     move(A, C, rod);
@@ -96,7 +110,7 @@ void hanoi_recursive(int n, char A, char B, char C, Stack rod[3]){
 
 void moveDisk(char from, char to, Stack rod[3]){
     
-        printf("Move disk %d from %c to %c\n", TopStack(rod[from - 'A']), from, to);
+    printf("Move disk %d from %c to %c\n", TopStack(rod[from - 'A']), from, to);
     move(from, to, rod);
 }
 
@@ -173,13 +187,23 @@ void moveNotTheSmallestDisk(Stack rod[3]){
 }
 
 void hanoi_iterative(Stack rod[3]){
-    
+
     while (!IsEmptyStack(rod[0]) || !IsEmptyStack(rod[1])){// Repeat until A and B are empty, so every disk is on C.
+        start=clock() ;
         moveTheSmallestDisk( rod);
         
         if (!IsEmptyStack(rod[0]) || !IsEmptyStack(rod[1])){// Do not make an extra move after the last disk reaches C
             moveNotTheSmallestDisk( rod);
         }
+        end=clock() ;
+        totaltime2=end-start+totaltime2 ;
+        totaltimeins2=(double)totaltime2/CLOCKS_PER_SEC ;
+        if (totaltimeins2>=600)
+        {
+            kter2=true ;
+            return ;
+        }
+        
     }
 }
 
@@ -213,8 +237,6 @@ int main()
     int choice,y=1;
     int played = 0;   // 0 = first menu, 1 = "again" menu
     Stack rod[3];
-    clock_t start, end;
-    double total1,total2 ;
 
 
     while (y){
@@ -256,37 +278,35 @@ int main()
             for (int r = 0; r < 3; r++){ rod[r] = initStack(); } // A=0 ,B=1 ,C=2
 
             printf("\n===== Recursive Solution =====\n");
-            start=clock();
+            start=clock() ;
+            startrec=start ;
             resetRods(rod);
             if (b1 == 1){ displayall(rod); }
             if (b2 == 1){ displayroadall(rod); }
             hanoi_recursive(N, 'A', 'B', 'C', rod);
-            end=clock() ;
-            total1=(double)(end-start)/CLOCKS_PER_SEC ;
+            end=clock();
+            totaltimeins1=(double)(end-start/CLOCKS_PER_SEC) ;
             printf("Total moves: %ld\n", a2);
 
             printf("\n===== Iterative Solution =====\n");
-            start=clock() ;
             resetRods(rod);
             if (b1 == 1){ displayall(rod); }
             if (b2 == 1){ displayroadall(rod); }
             hanoi_iterative(rod);
-            end=clock() ;
-            total2=(double)(end-start)/CLOCKS_PER_SEC ;
             printf("Total moves: %ld\n", a2);
 
             printf("\n===== Execution time (%d disks) ====\n", N);
-            if (total1 / CLOCKS_PER_SEC >= 600){
-            printf("Execution time exceeded 10 minutes'Recursive'. Terminating process.\n");
+            if (kter1==true){
+            printf("Execution time exceeded 10 minutes'Recursive'. Terminating process.\n");y=0;
             }
             else{
-                printf("Recursive: %.15f seconds\n", total1);
+                printf("Recursive: %.15f seconds\n", totaltimeins1);
             }
-            if (total2 / CLOCKS_PER_SEC >= 600){
-            printf("Execution time exceeded 10 minutes'Iterative'. Terminating process.\n");
+            if (kter2==true){
+            printf("Execution time exceeded 10 minutes'Iterative'. Terminating process.\n");y=0 ;
             }
             else{
-                printf("Iterative: %.15f seconds\n", total2);
+                printf("Iterative: %.15f seconds\n", totaltimeins2);y=0 ;
             }
             emptyRods(rod);
             played = 1;
