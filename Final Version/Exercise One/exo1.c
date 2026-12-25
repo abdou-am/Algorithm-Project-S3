@@ -96,7 +96,7 @@ void hanoi_recursive(int n, char A, char B, char C, Stack rod[3]){
         move(A, C, rod);
         return;
     }
-
+    if (kter1) return;
     hanoi_recursive(n - 1, A, C, B, rod);
     printf("Move disk %d from %c to %c\n", n, A, C);
     move(A, C, rod);
@@ -203,7 +203,6 @@ void hanoi_iterative(Stack rod[3]){
             kter2=true ;
             return ;
         }
-        
     }
 }
 
@@ -306,10 +305,14 @@ int main()
             printf("Execution time exceeded 10 minutes'Iterative'. Terminating process.\n");y=0 ;
             }
             else{
-                printf("Iterative: %.15f seconds\n", totaltimeins2); rrr
+                printf("Iterative: %.15f seconds\n", totaltimeins2);
             }
             emptyRods(rod);
             played = 1;
+            totaltimeins2=0 ;
+            totaltimeins1=0 ;
+            totaltimeins1=0 ;
+            totaltimeins2=0 ; 
         }
         else{
             y=0;
