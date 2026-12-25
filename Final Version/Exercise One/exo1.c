@@ -82,7 +82,7 @@ void move(char from, char to, Stack rod[3]){
 clock_t startrec ;
 double okok (clock_t startrec){
     end=clock() ;
-    double ok=(double)end-start/CLOCKS_PER_SEC ;
+    double ok=(double)(end-startrec)/CLOCKS_PER_SEC ;
     return ok ;
 }
 void hanoi_recursive(int n, char A, char B, char C, Stack rod[3]){
@@ -285,7 +285,7 @@ int main()
             if (b2 == 1){ displayroadall(rod); }
             hanoi_recursive(N, 'A', 'B', 'C', rod);
             end=clock();
-            totaltimeins1=(double)(end-start/CLOCKS_PER_SEC) ;
+            totaltimeins1=(double)((end-start)/CLOCKS_PER_SEC) ;
             printf("Total moves: %ld\n", a2);
 
             printf("\n===== Iterative Solution =====\n");
