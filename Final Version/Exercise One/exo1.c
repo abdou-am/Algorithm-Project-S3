@@ -306,7 +306,7 @@ int main()
             printf("Execution time exceeded 10 minutes'Iterative'. Terminating process.\n");y=0 ;
             }
             else{
-                printf("Iterative: %.15f seconds\n", totaltimeins2); rrr
+                printf("Iterative: %.15f seconds\n", totaltimeins2);
             }
             emptyRods(rod);
             played = 1;
