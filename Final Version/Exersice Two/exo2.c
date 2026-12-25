@@ -4,8 +4,6 @@
 #include <time.h>
 #include "bibforexo2.c"
 
-#define REP 100000
-
 //maze filling function
 void fillMaze(int n, int m, char ***path) {
     *path = malloc(n * sizeof(char *));
@@ -154,34 +152,12 @@ void resetMaze(int n, int m, char **path, char **path2) //function to reset the 
             path[i][j] = path2[i][j];
 }
 
-
-double measureTime(int useRec, int n, int m, char **path, char **cpath)
-{
-    clock_t start, end;
-    start = clock();
-
-    for (int r = 0; r < REP; r++)
-    {   if (r % 1000 == 0 && (clock() - start) / CLOCKS_PER_SEC >= 600) 
-        {
-            printf("Execution time exceeded 10 minutes. Terminating process.\n");
-            exit(1);
-        }
-        resetMaze(n,m,path,cpath); 
-        if (useRec)
-            find_path_rec(n,m,path,0,0);
-        else
-            find_path_it(path,n,m);
-    }
-
-    end = clock();
-    return (double)(end - start) / CLOCKS_PER_SEC;
-}
-
 int main(){
     int choice;
     bool y=true;
     int played = 0; 
     int n,m;
+    clock_t start,end ;
 
     while(y){
         do{
@@ -214,7 +190,11 @@ int main(){
             char **cpath = copyMaze(n, m, path);
             
             printf("\n========== recursive solution ===========\n");
-            if (find_path_rec(n, m, path, 0, 0)) {
+            start=clock() ;
+            bool b=find_path_rec(n, m, path, 0, 0) ;
+            end=clock() ;
+            double total1 =(double)(end-start)/CLOCKS_PER_SEC ;
+            if (b) {
                 printf("\n>>ESCAPE SUCCESSFUL! A WAY OUT HAS BEEN FOUND! <<\n");
             }
             else {
@@ -224,7 +204,11 @@ int main(){
             resetMaze(n,m,path,cpath);
 
             printf("\n========== iterative solution ===========\n");
-            if (find_path_it(path, n, m)) {
+            start=clock() ;
+            b=find_path_it(path, n, m) ;
+            end=clock() ;
+            double total2 =(double)(end-start)/CLOCKS_PER_SEC ;
+            if (b) {
                 printf("\n>> ESCAPE SUCCESSFUL! A WAY OUT HAS BEEN FOUND! <<\n");
                 printf("\nhere's the way out:\n");
                 print_path(n, m, path);
@@ -233,13 +217,9 @@ int main(){
                 printf("\n>> GAME OVER! NO ESCAPE ROUTE DISCOVERED! <<\n");
             }
             
-
-            double rec = measureTime(1, n, m, path, cpath);
-            double it  = measureTime(0, n, m, path, cpath);
-            
-            printf("\n===== Execution time ( %d runs each) ====\n", REP);
-            printf("Recursive: %f seconds\n", rec);
-            printf("Iterative: %f seconds\n", it);
+            printf("\n===== Execution time =====\n");
+            printf("Recursive: %.15f seconds\n", total1);
+            printf("Iterative: %.15f seconds\n", total2);
 
             freemaze(n,path);
             freemaze(n,cpath);
