@@ -3,15 +3,10 @@
 #include <stdlib.h>
 #include <time.h>
 #include "StaQueList.c"
-clock_t totalTime = 0; // so we can calculate the time in part as rahim said 
 
-//function to limit excution time
-void checkTime(void) {
-    if (totalTime / CLOCKS_PER_SEC >= 600) {
-        printf("Execution time exceeded 10 minutes. Terminating process.\n");
-        exit(1);
-    }
-}
+clock_t totalTime = 0; // so we can calculate the time in part as rahim said 
+clock_t start,end ;
+double time_taken ;
 
 /*
 func treat add display from 16 to 92
@@ -35,6 +30,7 @@ Stack revsatck(Stack S) {
 
 // add patient in the patient queue
 void addPatient(Queue *Q, patient newP) {
+    start=clock() ;
     Stack  S = initStack(), TS;
     patient x;
     int stop = 0;
@@ -64,11 +60,14 @@ void addPatient(Queue *Q, patient newP) {
         x = pop(&TS);
         Enqueue(Q, x);
     }
+    end=clock() ;
+    totalTime=totalTime+(end-start) ;
 }
 
 // display the queue 
 void displayPatients(Queue *Q) {
 
+    start=clock() ;
     Stack S = initStack(), TS = initStack();
     patient x;
     int i=1 ;
@@ -89,14 +88,19 @@ void displayPatients(Queue *Q) {
         x = pop(&TS);
         Enqueue(Q, x);
     }
+    end=clock() ;
+    totalTime=totalTime+(end-start) ;
 }
 
 // no need to make comments 
 void treatPatient(Queue *Q) {
+    start=clock() ;
     patient x = Dequeue(Q);
     printf("===================V=======================\n\n");
     printf("       Patient Number: %d is done.\n\n",x.matricule);
     printf("===================^=======================\n");
+    end=clock() ;
+    totalTime=totalTime+(end-start) ;
 }
 
 
@@ -106,8 +110,7 @@ void recFunc(Queue *q, int done, int pN){ // first call done=0 in the main so wh
         return;
     }
     int choice = 0, priority = 0;
-    patient newP; // new patient 
-    clock_t end, start;
+    patient newP; // new patient
 
     printf("\nWhat do you want to do?\n");
     printf("1. Add a patient.\n");
@@ -128,11 +131,7 @@ void recFunc(Queue *q, int done, int pN){ // first call done=0 in the main so wh
         newP.matricule = pN;
         newP.priority = priority;
 
-        start = clock();
         addPatient(q, newP);
-        end = clock();
-        totalTime =totalTime+ (end - start); // so i will not calculate any other operation exept 1 2 3 4 choice 
-
         printf("Patient number %d added.\n", pN);
         pN++;
     }
@@ -145,8 +144,6 @@ void recFunc(Queue *q, int done, int pN){ // first call done=0 in the main so wh
                 printf("Treating a patient with priority %d\n", q->head->data.priority);
                 treatPatient(q);
             }
-            end = clock();
-            totalTime =totalTime+(end - start) ;// same thing 
     }
     else if (choice == 3) {
             start = clock();
@@ -156,8 +153,6 @@ void recFunc(Queue *q, int done, int pN){ // first call done=0 in the main so wh
             else {
                 displayPatients(q);
             }
-            end = clock();
-            totalTime =totalTime+(end - start) ;
     }
     else if (choice == 4) {
         if (choice ==4){ // treat all the left patient
@@ -167,9 +162,7 @@ void recFunc(Queue *q, int done, int pN){ // first call done=0 in the main so wh
     }
         done = 1; // so we stop the rec callind
     }
-    checkTime();
     recFunc(q, done, pN);
-    
 }
 
 /*          iterative function        */
@@ -177,7 +170,6 @@ void recFunc(Queue *q, int done, int pN){ // first call done=0 in the main so wh
 void iterFunc(Queue *pq, int pN){ // same concept of the recersive
     int choice = 0, priority = 0;
     patient newP;
-    clock_t end ,start;
 
     do {
         printf("\nWhat do you want to do?\n");
@@ -198,11 +190,7 @@ void iterFunc(Queue *pq, int pN){ // same concept of the recersive
             newP.matricule = pN;
             newP.priority = priority;
 
-            start = clock();
             addPatient(pq, newP);
-            end = clock();
-            totalTime =totalTime+(end - start) ;
-
             printf("Patient number %d added.\n", pN);
             pN++;
         }
@@ -215,8 +203,6 @@ void iterFunc(Queue *pq, int pN){ // same concept of the recersive
                 printf("Treating a patient with priority %d\n", pq->head->data.priority);
                 treatPatient(pq);
             }
-            end = clock();
-            totalTime =totalTime+(end - start) ;
         }
         else if (choice == 3) {
             start = clock();
@@ -226,10 +212,7 @@ void iterFunc(Queue *pq, int pN){ // same concept of the recersive
             else {
                 displayPatients(pq);
             }
-            end = clock();
-            totalTime =totalTime+(end - start) ;
         }
-        checkTime();
     } 
     while (choice != 4);
         if (choice ==4)
@@ -247,7 +230,7 @@ int main() {
     int pN = 1; //patient number
     int sol = 0;
     Queue pq = InitQueue(); //patient queue
-    double time_taken;
+     
 
     do {
         printf("Choose the implementation:\n");
@@ -259,15 +242,15 @@ int main() {
 
     if (sol == 1) {
         recFunc(&pq, 0, pN);
-        printf("\nImplementation used:'Recursive'\n ");
         time_taken = (double)(totalTime) / CLOCKS_PER_SEC;
-        printf("Total execution time: %f seconds\n", time_taken);
+        printf("\nImplementation used:'Recursive'\n ");
+        printf("Total execution time: %.15f seconds\n", time_taken);
     }
     else {
         iterFunc(&pq, pN);
         printf("\nImplementation used:'Iterative'\n ");
         time_taken = (double)(totalTime) / CLOCKS_PER_SEC;
-        printf("Total execution time: %f seconds\n", time_taken);
+        printf("Total execution time: %.15f seconds\n", time_taken);
     }
 
     return 0;
